@@ -72,9 +72,34 @@
   color: var(--text);
 }
 
+/* Narrow: the icon stands next to its title, and the columns closer. */
+@media (max-width: 639.98px) {
+  .columns:has(> .column > .icon) {
+    row-gap: 24px;
+  }
+
+  .column:has(> .icon) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .column:has(> .icon) > :not(.icon) {
+    grid-column: 2;
+  }
+
+  .column > .icon {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+}
+
 .column__title {
   margin-bottom: 8px;
+  color: var(--text);
+  font-family: var(--mono);
   font-size: 1.0625rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 

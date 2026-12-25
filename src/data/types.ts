@@ -17,6 +17,8 @@ export interface InstallMethod {
   id: string
   title: string
   note: string
+  /** Stands next to the command wherever the page shows it. */
+  warning?: string
   snippets: readonly Snippet[]
   link?: { label: string; href: string }
 }

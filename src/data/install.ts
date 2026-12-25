@@ -4,10 +4,14 @@ import type { InstallMethod, Platform } from './types'
 const latest = `${site.repo}/releases/latest/download/browser-control-mcp-installer`
 const releasesLink = { label: 'Open the Releases page', href: site.releases }
 
+export const npmNameWarning =
+  'Always use the scoped npm name, `@raultov/browser-control-mcp`. The unscoped `browser-control-mcp` on npm is a different, unrelated project.'
+
 const npm: InstallMethod = {
   id: 'npm',
   title: 'npm / npx',
   note: 'Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.',
+  warning: npmNameWarning,
   snippets: [
     { label: 'Install the command', code: 'npm install -g @raultov/browser-control-mcp' },
     { label: 'Or run it once, nothing to install', code: 'npx -y @raultov/browser-control-mcp' },
@@ -158,8 +162,30 @@ export const platforms: readonly Platform[] = [
   },
 ]
 
-export const npmNameWarning =
-  'Always use the scoped npm name, `@raultov/browser-control-mcp`. The unscoped `browser-control-mcp` on npm is a different, unrelated project.'
+const order = ['npm', 'homebrew', 'shell', 'powershell', 'msi', 'cargo', 'manual']
+const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : order.length)
+const withChoice = platforms.filter(({ methods }) => methods.length > 1)
+
+/**
+ * The methods of the systems that have several, each of them once: macOS, Linux
+ * and Windows share most of them, and only the notes differ.
+ */
+export const installMethods = [
+  ...new Set(withChoice.flatMap(({ methods }) => methods.map(({ id }) => id))),
+]
+  .sort((a, b) => rank(a) - rank(b))
+  .map((id) => {
+    const uses = withChoice.flatMap(({ label, methods }) =>
+      methods.filter((method) => method.id === id).map((method) => ({ system: label, method })),
+    )
+    return {
+      ...uses[0].method,
+      notes: [...new Set(uses.map(({ method }) => method.note))].map((note) => ({
+        note,
+        systems: uses.filter(({ method }) => method.note === note).map(({ system }) => system),
+      })),
+    }
+  })
 
 export const browserDiscovery = [
   'Install Chrome, Firefox or both yourself: the server launches them, it does not ship them (the Docker image does).',

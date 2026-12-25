@@ -14,32 +14,7 @@
   letter-spacing: -0.02em;
 }
 
-.prompt__details summary {
-  width: fit-content;
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.9375rem;
-  list-style: none;
-  cursor: pointer;
-}
-
-.prompt__details summary::-webkit-details-marker {
-  display: none;
-}
-
-/* The empty text after the slash keeps the sign out of the accessible name. */
-.prompt__details summary::before {
-  margin-right: 10px;
-  color: var(--text-3);
-  content: '+' / '';
-}
-
-.prompt__details[open] summary::before {
-  content: '–' / '';
-}
-
 .prompt__code {
-  margin-top: 16px;
   color: var(--text-2);
   font-size: 0.8125rem;
   line-height: 1.6;
@@ -58,7 +33,7 @@
     max-width: 62ch;
   }
 
-  .prompt__details {
+  .prompt > .more {
     grid-column: 1 / -1;
   }
 }
@@ -78,11 +53,31 @@
 }
 
 .install__panel {
-  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+  margin-block: 24px 40px;
 }
 
-.install__intro {
-  margin-bottom: 24px;
+.install__note {
+  max-width: 88ch;
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+
+/* What a method says on each system. */
+.systems {
+  display: grid;
+  gap: 12px;
+}
+
+.systems dt {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.systems__warning {
+  margin-top: 12px;
 }
 
 /* Client options */

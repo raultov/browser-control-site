@@ -99,6 +99,19 @@ describe('get-install-command, in the page', () => {
     assert.equal(scrolledTo, 'install-server')
   })
 
+  it('opens the list of methods for one that is not on its tab', async () => {
+    const { getInstallCommand } = await loadTs('test/fixtures/install-tool.ts')
+    const list = { open: false }
+    const { getElementById } = globalThis.document
+    globalThis.document.getElementById = (id) =>
+      id === 'install-methods' ? list : getElementById(id)
+
+    getInstallCommand.execute({ platform: 'windows', method: 'npm' })
+    assert.deepEqual([list.open, scrolledTo], [false, 'install-server'])
+    getInstallCommand.execute({ platform: 'windows', method: 'msi' })
+    assert.deepEqual([list.open, scrolledTo], [true, 'install-method-msi'])
+  })
+
   it('names the methods a platform has when it lacks the one asked for', async () => {
     const { getInstallCommand } = await loadTs('test/fixtures/install-tool.ts')
     const result = getInstallCommand.execute({ platform: 'docker', method: 'homebrew' })

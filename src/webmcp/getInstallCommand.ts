@@ -42,7 +42,13 @@ export const getInstallCommand = defineTool({
     }
 
     installStore.select(platformId)
-    document.getElementById('install-server')?.scrollIntoView()
+    let shown = 'install-server'
+    if (methodId !== available[0]) {
+      const list = document.getElementById('install-methods') as HTMLDetailsElement | null
+      if (list) list.open = true
+      shown = `install-method-${methodId}`
+    }
+    document.getElementById(shown)?.scrollIntoView()
 
     const others = available.filter((id) => id !== methodId)
     return text(

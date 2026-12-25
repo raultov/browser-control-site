@@ -12,9 +12,12 @@
   }
 }
 
-.features__item {
-  display: flex;
-  flex-direction: column;
+.features {
+  margin-bottom: 48px;
+}
+
+.more__body > .features {
+  margin-bottom: 0;
 }
 
 .column .features__proof {

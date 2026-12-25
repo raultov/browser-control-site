@@ -6,7 +6,7 @@ const { defaultTools, defaultToolCount, toolGroups, optInToolCount } =
   await loadTs('src/data/tools.ts')
 const { allRows, charts, comparisonTables, figure, findRow, measured, servers } =
   await loadTs('src/data/comparison.ts')
-const { platforms, onePromptInstall } = await loadTs('src/data/install.ts')
+const { installMethods, platforms, onePromptInstall } = await loadTs('src/data/install.ts')
 const { clientConfig, clientIds } = await loadTs('src/data/clients.ts')
 const { releaseFeed } = await loadTs('src/data/releases.ts')
 const { sessionSteps, sessionCode } = await loadTs('src/data/session.ts')
@@ -63,6 +63,20 @@ describe('install', () => {
   const commands = platforms.flatMap(({ methods }) =>
     methods.flatMap(({ snippets }) => snippets.map(({ code }) => code)),
   )
+
+  it('lists once every method of the systems that have several, with nothing left out', () => {
+    for (const { label, methods } of platforms.filter((platform) => platform.methods.length > 1)) {
+      for (const { id, title, note, snippets, link } of methods) {
+        const [entry, ...repeated] = installMethods.filter((method) => method.id === id)
+        assert.equal(repeated.length, 0, id)
+        assert.deepEqual([entry.title, entry.snippets, entry.link], [title, snippets, link])
+        assert.ok(
+          entry.notes.some((n) => n.note === note && n.systems.includes(label)),
+          id,
+        )
+      }
+    }
+  })
 
   it('never tells anybody to install the unscoped npm package, which is not ours', () => {
     for (const command of [...commands, ...onePromptInstall.split('\n')]) {

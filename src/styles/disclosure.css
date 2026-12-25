@@ -70,6 +70,17 @@
   max-width: 76ch;
 }
 
+.more__list {
+  display: grid;
+  gap: 12px;
+}
+
+/* The line under the label is enough for the first row. */
+.more__body .split:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
 @media (min-width: 760px) {
   .more__summary {
     grid-template-columns: auto auto minmax(0, 1fr);
@@ -123,8 +134,10 @@
         content-visibility 0.2s allow-discrete;
     }
 
+    /* On screen from the first frame: a hidden row cannot be scrolled to. */
     .more[open]::details-content {
       height: auto;
+      transition: height 0.2s ease-out;
     }
   }
 }
