@@ -222,17 +222,3 @@ main:focus-visible {
 .skip-link:not(:focus) {
   clip-path: inset(50%);
 }
-
-/* Without JavaScript nothing can switch a tab: show every panel. */
-@media (scripting: none) {
-  [role='tabpanel'][hidden] {
-    display: block;
-    margin-top: 24px;
-    visibility: visible;
-  }
-
-  [role='tablist'],
-  .copy {
-    display: none;
-  }
-}

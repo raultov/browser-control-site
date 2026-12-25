@@ -1,0 +1,43 @@
+/*
+ * Without JavaScript nothing can switch a tab or copy, so every panel shows,
+ * under its name. A <details> needs no help. This is the last file, because it
+ * has to win over the styles of each section.
+ */
+@media (scripting: none) {
+  [role='tablist'],
+  .copy,
+  .options__toggles,
+  .debugger__bar .button {
+    display: none;
+  }
+
+  [role='tabpanel'][hidden] {
+    display: block;
+    visibility: visible;
+  }
+
+  [role='tabpanel'] + [role='tabpanel'] {
+    margin-top: 32px;
+  }
+
+  [role='tabpanel'][data-name]::before {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-weight: 700;
+    content: attr(data-name);
+  }
+
+  .debugger {
+    display: block;
+  }
+
+  .debugger__panel {
+    grid-area: auto;
+  }
+
+  .debugger__title {
+    display: block;
+  }
+}

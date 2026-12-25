@@ -50,11 +50,18 @@ function Platforms() {
         active={active}
         onSelect={installStore.select}
       />
-      {platforms.map(({ id, intro, methods }) => {
+      {platforms.map(({ id, label, intro, methods }) => {
         const [{ title, note, warning, snippets }] = methods
         const only = methods.length === 1
         return (
-          <TabPanel key={id} group="platform" id={id} active={active} className="install__panel">
+          <TabPanel
+            key={id}
+            group="platform"
+            id={id}
+            active={active}
+            name={label}
+            className="install__panel"
+          >
             {only ? (
               snippets.map((snippet) => <CodeBlock key={snippet.label} {...snippet} />)
             ) : (
@@ -178,8 +185,8 @@ function ClientConfig() {
           </fieldset>
         </div>
       </div>
-      {clients.map(({ id, target }) => (
-        <TabPanel key={id} group="client" id={id} active={active}>
+      {clients.map(({ id, label, target }) => (
+        <TabPanel key={id} group="client" id={id} active={active} name={label}>
           <CodeBlock label={target} code={clientConfig(id, { debug, browser })} />
         </TabPanel>
       ))}

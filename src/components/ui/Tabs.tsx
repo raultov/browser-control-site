@@ -75,12 +75,14 @@ interface TabPanelProps {
   group: string
   id: string
   active: string
+  /** Shown only without JavaScript, when there are no tabs to say it. */
+  name?: string
   className?: string
   children: ReactNode
 }
 
 /** Inactive panels stay in the page, hidden: crawlers and agents read them. */
-export function TabPanel({ group, id, active, className, children }: TabPanelProps) {
+export function TabPanel({ group, id, active, name, className, children }: TabPanelProps) {
   return (
     <div
       role="tabpanel"
@@ -88,6 +90,7 @@ export function TabPanel({ group, id, active, className, children }: TabPanelPro
       aria-labelledby={tabId(group, id)}
       tabIndex={0}
       hidden={id !== active}
+      data-name={name}
       className={className}
     >
       {children}
