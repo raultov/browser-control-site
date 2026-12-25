@@ -39,6 +39,10 @@
     gap: 48px;
   }
 
+  .tools--map {
+    margin-bottom: 48px;
+  }
+
   /* The shorter column stays in sight next to the longer one. */
   .tools__default {
     position: sticky;
@@ -47,8 +51,11 @@
   }
 }
 
-.tools__title,
-.browsers__title {
+.tools--map {
+  margin-bottom: 40px;
+}
+
+.tools__title {
   font-size: 1.1875rem;
   letter-spacing: -0.02em;
 }
@@ -56,6 +63,35 @@
 .tools__title code {
   font-size: inherit;
   overflow-wrap: normal;
+}
+
+/* The map: every group and how many tools it has. */
+.tool-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tools__title + dl {
+  margin-top: 10px;
+}
+
+.tool-row--group dt {
+  display: grid;
+  grid-template-columns: 10ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+}
+
+.tool-count {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .tools__set {
@@ -99,10 +135,6 @@
 }
 
 /* Browsers */
-
-.browsers__title {
-  margin-block: 64px 24px;
-}
 
 .column .browsers__validated {
   margin-top: 14px;

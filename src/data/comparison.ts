@@ -649,10 +649,25 @@ export const footprint: readonly ComparisonGroup[] = [
   },
 ]
 
-export const comparisonTabs = [
-  { id: 'capabilities', label: 'Features', groups: capabilities },
-  { id: 'measurements', label: 'Performance', groups: measurements },
-  { id: 'footprint', label: 'Footprint', groups: footprint },
+export const comparisonTables = [
+  {
+    id: 'capabilities',
+    label: 'Features',
+    covers: 'debugging, pages, network, privacy and audits',
+    groups: capabilities,
+  },
+  {
+    id: 'measurements',
+    label: 'Performance',
+    covers: 'tokens, speed and outcomes',
+    groups: measurements,
+  },
+  {
+    id: 'footprint',
+    label: 'Footprint',
+    covers: 'size, start and memory',
+    groups: footprint,
+  },
 ] as const
 
 export const allRows: readonly ComparisonRow[] = [
@@ -672,12 +687,12 @@ export function findRow(label: string): ComparisonRow {
 export const charts = [
   {
     title: 'Tool list',
-    note: 'What the default tools cost in the context, on every turn.',
+    note: 'Context the default tools take, on every turn.',
     row: findRow('Tool list, default tools'),
   },
   {
     title: 'Snapshot of a long page',
-    note: "MDN's page of `<input>`. browser-control-mcp cuts it at 50,000 characters and searches the rest. Selenium MCP leaves the text out.",
+    note: "MDN's page of `<input>`. browser-control-mcp cuts it at 50,000 characters; Selenium MCP leaves the text out.",
     row: findRow('Snapshot of MDN `<input>`'),
   },
   {

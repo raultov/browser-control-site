@@ -1,8 +1,5 @@
 .measured {
-  margin-bottom: 20px;
-}
-
-.measured__note {
+  margin-bottom: 28px;
   color: var(--text);
   font-family: var(--mono);
   font-weight: 700;
@@ -11,7 +8,7 @@
 /* Charts */
 
 .charts {
-  margin-bottom: 72px;
+  margin-bottom: 48px;
 }
 
 @media (min-width: 760px) {
@@ -69,60 +66,6 @@
 
 .chart__row--own rect:last-child {
   fill: var(--text);
-}
-
-/* Controls */
-
-.comparison__controls {
-  display: grid;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.picker__legend {
-  margin-bottom: 8px;
-  padding: 0;
-  font-size: 0.9375rem;
-}
-
-.picker__options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-}
-
-@media (min-width: 640px) {
-  .picker__options {
-    width: fit-content;
-  }
-}
-
-.picker__option {
-  flex: 1 1 auto;
-  padding: 7px 8px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  color: var(--text-2);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-align: center;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.picker__option:has(:checked) {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.picker__option:has(:focus-visible) {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
 }
 
 /* Table */
@@ -223,10 +166,6 @@
 
 /* Wide: a real table, with the names of the servers always in sight. */
 @media (min-width: 900px) {
-  .picker {
-    display: none;
-  }
-
   .table {
     table-layout: fixed;
   }
@@ -266,39 +205,15 @@
   }
 }
 
-/* Narrow: one competitor at a time, each row a label over two cells. */
+/* Narrow: every row is its label over four lines, one per server. */
 @media (max-width: 899.98px) {
-  .comparison:has([value='playwright']:checked) :is(.table__devtools, .table__selenium),
-  .comparison:has([value='devtools']:checked) :is(.table__playwright, .table__selenium),
-  .comparison:has([value='selenium']:checked) :is(.table__playwright, .table__devtools) {
-    display: none;
-  }
-
   .table,
   .table tbody,
   .table__group,
-  .table__group th {
+  .table__group th,
+  .table__row,
+  .table__label {
     display: block;
-  }
-
-  .table__head {
-    position: sticky;
-    z-index: 1;
-    top: var(--header);
-    display: block;
-    background: var(--bg);
-    box-shadow: inset 0 -1px var(--border-strong);
-  }
-
-  .table__head tr,
-  .table__row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-  }
-
-  .cell {
-    gap: 6px;
   }
 
   .table__corner {
@@ -309,27 +224,67 @@
     padding: 0;
   }
 
-  .table .table__server {
-    padding-block: 10px;
+  /* The names and the versions, two by two. */
+  .table__head {
+    display: block;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-strong);
   }
 
-  .table__group {
+  .table__head tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .table .table__group th {
     padding-block: 28px 4px;
   }
 
   .table__row {
-    padding-block: 14px 16px;
+    padding-block: 14px;
     border-bottom: 1px solid var(--border);
   }
 
   .table__label {
-    grid-column: 1 / -1;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .table__cell {
-    min-width: 0;
-    padding: 0;
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    padding: 3px 0;
     overflow-wrap: anywhere;
+  }
+
+  /* The header row is far away: each value says whose it is. The table already
+     tells screen readers, hence the empty text after the slash. */
+  .table__cell::before {
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: calc(0.9375rem * 1.45);
+    content: attr(data-server) / '';
+  }
+
+  .table__browserControl::before {
+    color: var(--text);
+    font-weight: 700;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .table__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 32px;
+  }
+
+  .table__label {
+    grid-row: span 4;
+  }
+
+  .table__cell {
+    grid-column: 2;
   }
 }

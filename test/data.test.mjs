@@ -4,7 +4,7 @@ import { loadTs } from '../scripts/load-ts.mjs'
 
 const { defaultTools, defaultToolCount, toolGroups, optInToolCount } =
   await loadTs('src/data/tools.ts')
-const { allRows, charts, comparisonTabs, figure, findRow, measured, servers } =
+const { allRows, charts, comparisonTables, figure, findRow, measured, servers } =
   await loadTs('src/data/comparison.ts')
 const { platforms, onePromptInstall } = await loadTs('src/data/install.ts')
 const { clientConfig, clientIds } = await loadTs('src/data/clients.ts')
@@ -42,7 +42,7 @@ describe('comparison', () => {
   it('has no repeated row or group, so the agent tool can look them up', () => {
     const labels = allRows.map(({ label }) => label)
     assert.equal(new Set(labels).size, labels.length)
-    const groups = comparisonTabs.flatMap((tab) => tab.groups.map(({ id }) => id))
+    const groups = comparisonTables.flatMap((tab) => tab.groups.map(({ id }) => id))
     assert.equal(new Set(groups).size, groups.length)
     assert.ok(!groups.includes('overview'))
   })

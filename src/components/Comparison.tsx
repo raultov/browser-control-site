@@ -1,18 +1,14 @@
-import { useState } from 'react'
-import { charts, comparisonTabs, figure, measured, servers } from '@/data/comparison'
+import { charts, comparisonTables, figure, measured, servers } from '@/data/comparison'
 import type { ComparisonCell, ComparisonGroup } from '@/data/types'
 import { CodeText } from './ui/CodeText'
+import { Disclosure } from './ui/Disclosure'
 import { Icon } from './ui/Icon'
 import { RichText } from './ui/RichText'
 import { SectionHead } from './ui/SectionHead'
-import { TabList, TabPanel } from './ui/Tabs'
 
-type TabId = (typeof comparisonTabs)[number]['id']
+const [own] = servers
 
-const [own, ...others] = servers
-const tabs = comparisonTabs.map(({ id, label }) => ({ id, label }))
-
-/** "Playwright MCP" -> "Playwright": three names fit in a row of a phone. */
+/** "Playwright MCP" -> "Playwright": it stands next to every value on a phone. */
 const shortName = (name: string) => name.replace(/[ -]mcp$/i, '')
 
 function Chart({ title, note, row }: (typeof charts)[number]) {
@@ -73,8 +69,8 @@ function Cell({ mark, text, detail }: ComparisonCell) {
 }
 
 /*
- * The roles look redundant, but on a narrow screen the CSS lays the rows out
- * as grids, and `display: grid` takes the native table semantics away.
+ * The roles look redundant, but on a narrow screen the CSS stacks the cells,
+ * and a `display` that is not a table's takes the native semantics away.
  */
 interface ComparisonTableProps {
   label: string
@@ -115,8 +111,13 @@ function ComparisonTable({ label, groups, data }: ComparisonTableProps) {
                   </span>
                 )}
               </th>
-              {servers.map(({ id }) => (
-                <td key={id} role="cell" className={`table__cell table__${id}`}>
+              {servers.map(({ id, name }) => (
+                <td
+                  key={id}
+                  role="cell"
+                  className={`table__cell table__${id}`}
+                  data-server={shortName(name)}
+                >
                   <Cell {...row.cells[id]} />
                 </td>
               ))}
@@ -129,8 +130,6 @@ function ComparisonTable({ label, groups, data }: ComparisonTableProps) {
 }
 
 export function Comparison() {
-  const [active, setActive] = useState<TabId>(comparisonTabs[0].id)
-
   return (
     <section id="comparison" className="section" aria-labelledby="comparison-title">
       <div className="container">
@@ -139,56 +138,31 @@ export function Comparison() {
           eyebrow="Comparison"
           title="Next to the other browser MCP servers"
         >
-          It complements Playwright MCP and chrome-devtools-mcp with JavaScript debugging on both
-          browsers. These are all the rows of the project's benchmark, also the ones where another
-          server does better.
+          It complements them with JavaScript debugging on both browsers. Where another one does
+          better, the tables say so.
         </SectionHead>
-        <div className="split measured">
-          <p className="measured__note">
-            <CodeText>{measured.note}</CodeText>
-          </p>
-          <p>
-            {measured.setup} <a href={measured.source}>Method and full tables</a>
-          </p>
-        </div>
+        <p className="measured">
+          <CodeText>{measured.note}</CodeText>
+        </p>
         <div className="columns charts">
           {charts.map((chart) => (
             <Chart key={chart.title} {...chart} />
           ))}
         </div>
-        <div className="comparison">
-          <div className="comparison__controls">
-            <TabList
-              group="comparison"
-              label="Comparison tables"
-              tabs={tabs}
-              active={active}
-              onSelect={setActive}
-            />
-            <fieldset className="picker">
-              <legend className="picker__legend">Compare {own.name} with</legend>
-              <div className="picker__options">
-                {others.map(({ id, name }, index) => (
-                  <label key={id} className="picker__option">
-                    <input
-                      type="radio"
-                      name="compare-with"
-                      value={id}
-                      defaultChecked={index === 0}
-                      className="visually-hidden"
-                    />
-                    {shortName(name)}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-          {comparisonTabs.map(({ id, label, groups }) => (
-            <TabPanel key={id} group="comparison" id={id} active={active}>
-              <ComparisonTable label={label} groups={groups} data={id !== 'capabilities'} />
-            </TabPanel>
-          ))}
-        </div>
+        {comparisonTables.map(({ id, label, covers, groups }) => (
+          <Disclosure
+            key={id}
+            label={`${label} compared`}
+            hint={`${groups.reduce((sum, { rows }) => sum + rows.length, 0)} rows: ${covers}`}
+          >
+            <ComparisonTable label={label} groups={groups} data={id !== 'capabilities'} />
+          </Disclosure>
+        ))}
+        <Disclosure label="How it was measured" hint="The setup, and how tokens are counted">
+          <p className="more__text">
+            {measured.setup} <a href={measured.source}>Method and full tables</a>
+          </p>
+        </Disclosure>
       </div>
     </section>
   )

@@ -1,0 +1,130 @@
+/*
+ * What a section keeps closed: a row between hairlines with a plus sign. In a
+ * column or a box it is only the sign and a word (`more--small`).
+ */
+
+.more {
+  border-top: 1px solid var(--border);
+}
+
+/* The last row of a group closes it. */
+.more:not(.more--small):not(:has(+ .more)) {
+  border-bottom: 1px solid var(--border);
+}
+
+.more__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 14px;
+  padding-block: 18px;
+  color: var(--text);
+  list-style: none;
+  cursor: pointer;
+}
+
+.more__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The empty text after the slash keeps the sign out of the accessible name. */
+.more__summary::before {
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-weight: 700;
+  content: '+' / '';
+}
+
+.more[open] > .more__summary::before {
+  content: '–' / '';
+}
+
+.more__label {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.more__hint {
+  grid-column: 2;
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+
+.more__summary:hover::before {
+  color: var(--text);
+}
+
+.more__summary:hover .more__label {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.more__body {
+  padding-block: 12px 40px;
+}
+
+.more__text {
+  max-width: 76ch;
+}
+
+@media (min-width: 760px) {
+  .more__summary {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .more__hint {
+    grid-column: 3;
+  }
+}
+
+/* Small */
+
+.more--small {
+  border-top: 0;
+}
+
+.more--small > .more__summary {
+  gap: 10px;
+  width: fit-content;
+  padding-block: 4px;
+  color: var(--text-2);
+}
+
+.more--small > .more__summary:hover {
+  color: var(--text);
+}
+
+.more--small > .more__summary .more__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.more--small > .more__body {
+  padding-block: 10px 0;
+}
+
+/* Opens and closes smoothly where the browser can animate to a natural height.
+   Clipped, not hidden: a scroll container would stop the sticky table header. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .more {
+      interpolate-size: allow-keywords;
+    }
+
+    .more::details-content {
+      height: 0;
+      overflow-y: clip;
+      transition:
+        height 0.2s ease-out,
+        content-visibility 0.2s allow-discrete;
+    }
+
+    .more[open]::details-content {
+      height: auto;
+    }
+  }
+}
