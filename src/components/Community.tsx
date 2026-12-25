@@ -14,13 +14,13 @@ const channels: readonly Channel[] = [
   {
     icon: 'issue',
     title: 'Something does not work',
-    text: 'Report it with the version, the browser and the call that failed. Feature requests go there too.',
+    text: 'Report the version, the browser and the call that failed. Feature requests go there too.',
     link: { href: site.issues, label: 'Open an issue' },
   },
   {
     icon: 'discord',
     title: 'Questions and ideas',
-    text: 'Ask, show what your agent does with it, or just read. Every release is announced there.',
+    text: 'Ask, or show what your agent does with it. Releases are announced there.',
     link: { href: site.discord, label: 'Join the Discord server' },
   },
   {

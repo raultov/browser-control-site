@@ -264,6 +264,7 @@
     font-family: var(--mono);
     font-size: 0.8125rem;
     line-height: calc(0.9375rem * 1.45);
+    content: attr(data-server);
     content: attr(data-server) / '';
   }
 

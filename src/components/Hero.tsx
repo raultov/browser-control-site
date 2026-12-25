@@ -44,9 +44,8 @@ export function Hero() {
             Let your AI agent control and debug real browsers
           </h1>
           <p className="hero__lead">
-            {site.product} is an MCP server for Chrome and Firefox. Your agent opens pages, clicks,
-            types and reads what happened. When the code is wrong, it sets a breakpoint, looks at
-            the variables and steps through it.
+            {site.product} is an MCP server for Chrome and Firefox. Your agent clicks, types and
+            reads the page. When the code is wrong, it sets a breakpoint and steps through it.
           </p>
           <div className="hero__actions">
             <CopyButton
@@ -61,8 +60,8 @@ export function Hero() {
             </a>
           </div>
           <p className="hero__hint">
-            Paste the prompt into your agent: it installs the server and adds it to your AI clients.
-            Free, MIT license. <a href={site.repo}>Source on GitHub</a>
+            Paste it into your agent, and it sets everything up. Free, MIT license.{' '}
+            <a href={site.repo}>Source on GitHub</a>
           </p>
         </div>
         <SessionWindow />

@@ -53,9 +53,11 @@
 }
 
 .install__panel {
-  display: grid;
-  gap: 16px;
   margin-block: 24px 40px;
+}
+
+.install__panel > * + * {
+  margin-top: 16px;
 }
 
 .install__note {

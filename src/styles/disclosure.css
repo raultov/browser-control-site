@@ -27,15 +27,18 @@
   display: none;
 }
 
-/* The empty text after the slash keeps the sign out of the accessible name. */
+/* The empty text after the slash keeps the sign out of the accessible name. An
+   older browser that does not know the slash takes the line above it. */
 .more__summary::before {
   color: var(--text-3);
   font-family: var(--mono);
   font-weight: 700;
+  content: '+';
   content: '+' / '';
 }
 
 .more[open] > .more__summary::before {
+  content: '–';
   content: '–' / '';
 }
 

@@ -47,8 +47,8 @@ export function Tools() {
           eyebrow="Tools"
           title={`${defaultToolCount} tools by default, ${optInToolCount} more when you ask`}
         >
-          Every listed tool costs context on every turn, so the niche and the risky ones stay off
-          until you turn on their group.
+          Every listed tool costs context, so the niche and the risky ones stay off until you turn
+          on their group.
         </SectionHead>
         <div className="tools tools--map">
           <div>

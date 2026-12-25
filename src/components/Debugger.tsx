@@ -30,8 +30,8 @@ export function Debugger() {
           eyebrow="Debugger"
           title="It pauses the page and looks inside"
         >
-          A discount code turns the total of a cart into NaN. This is how an agent finds out why, in
-          six calls. Chrome and Firefox take the same ones.
+          A discount code turns the total of a cart into NaN. An agent finds out why in six calls,
+          the same ones in Chrome and Firefox.
         </SectionHead>
         <div className="debugger">
           <TabList
@@ -79,7 +79,7 @@ export function Debugger() {
         </div>
         <p className="note">
           Recorded with version {sessionVersion}. Replies are shortened, never changed. Lines count
-          from 0, as in the replies.
+          from 0.
         </p>
       </div>
     </section>

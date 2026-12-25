@@ -30,7 +30,7 @@ The two Lighthouse audits use the local build unless you give them a URL.
 ## Where things are
 
 - `src/data/`: every fact and text that is used more than once. The page, `llms.txt`, the JSON-LD and the agent tools read the same files.
-- `src/components/` and `src/styles/`: one file per section, and the shared parts in `ui/` and `ui.css`.
+- `src/components/` and `src/styles/`: one file per section, and the shared parts in `ui/`, `ui.css` and `disclosure.css`.
 - `src/toolcore/`: the read-only tools for agents. `src/webmcp/` offers them to a browser agent in the page, and `functions/mcp.ts` to any MCP client at `POST /mcp`.
 - `public/_headers`: the CSP and the other response headers.
 - `brand/`: sources of images that are not served.
@@ -39,6 +39,7 @@ The two Lighthouse audits use the local build unless you give them a URL.
 
 - **Texts and commands:** edit `src/data/`, run `pnpm build` and commit the `llms.txt` and `sitemap.xml` it writes. When the output of an agent tool should change, run `pnpm audit:webmcp --update` and review the diff.
 - **Release notes:** never by hand. See below.
+- **Closed by default:** a section shows what a visitor scans in seconds. The rest goes in a `Disclosure`, a native `<details>`, so its text is still in the HTML. Never put one inside another or inside a tab: everything is one click away, and the build fails if it is two.
 - **Benchmarks:** they are dated measurements and nothing updates them. After a new `make compare` in browser-control-mcp, copy the tables of its README to `src/data/comparison.ts` and change `measured` and `servers` there. The date is also in the tests, on purpose.
 - **Nothing inline:** the CSP allows only files of this origin, so no `style=""`, no inline `<script>` or `<style>`, no `data:` URLs and no external badges, fonts or widgets.
 
