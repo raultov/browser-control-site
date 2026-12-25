@@ -399,7 +399,7 @@ export const measurements: readonly ComparisonGroup[] = [
           selenium: {
             text: '24 by default',
             detail:
-              '5 of them for Selenium Grid. 47 with `--allow-evaluate --caps pdf,storage,vision`',
+              '5 of them for Selenium Grid. 47 with `--allow-evaluate` and `--caps pdf,storage,vision`',
           },
         },
       },

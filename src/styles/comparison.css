@@ -197,7 +197,11 @@
   font-weight: 400;
 }
 
-.cell__text code,
+.cell__text code {
+  color: inherit;
+  font-size: 0.85em;
+}
+
 .cell__detail code {
   color: inherit;
   font-size: 0.925em;
@@ -210,6 +214,11 @@
 .cell__text + .cell__detail,
 .table__label .cell__detail {
   margin-top: 3px;
+}
+
+/* A note on its own: its first line is lower than the one of a text. */
+.cell__mark + div > .cell__detail:first-child {
+  margin-top: 1.5px;
 }
 
 /* Wide: a real table, with the names of the servers always in sight. */

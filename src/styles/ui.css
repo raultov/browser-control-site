@@ -202,7 +202,10 @@
   left: 0;
 }
 
-/* Code block. The button floats, so that only the first line makes room for it. */
+/*
+ * Code block. The button floats, so that only the first line makes room for it.
+ * It is 4px higher than that line, hence the negative margin.
+ */
 
 .code {
   padding: 10px 8px 10px 16px;
@@ -213,7 +216,7 @@
 
 .code .copy {
   float: right;
-  margin-left: 12px;
+  margin: 0 0 -4px 12px;
 }
 
 .code__label {
