@@ -72,7 +72,6 @@ After a deploy, run `pnpm audit:agentic https://browsercontrol.dev` and `pnpm au
 ## Pending
 
 - [ ] **WebMCP Origin Trial token.** Until then only a Chrome started with the WebMCP flags sees the tools of the page. Request it for `https://browsercontrol.dev` at <https://developer.chrome.com/origintrials/> and paste it into `webMcpOriginTrialToken` in `src/data/site.ts`.
-- [ ] **`notify-site.yml` of browser-control-mcp:** push it. Its token is already saved there.
 - [ ] **Benchmarks of 1.19.2.** The page shows those of 1.13.0, with their date.
 - [ ] **Links from browser-control-mcp:** `homepage` in `Cargo.toml` (npm shows that one) and `package.json`, a link in its README, and the website field of the GitHub repository.
 - [ ] **Search Console:** submit `https://browsercontrol.dev/sitemap.xml`.

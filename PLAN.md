@@ -73,7 +73,7 @@ Build one English-only static landing site for `browser-control-mcp` (MIT, stabl
 **Phase 4: Release feed**
 
 - [x] `update-release-feed.yml` + scripts (stable tags only).
-- [ ] In `browser-control-mcp`: push `notify-site.yml` (`BROWSER_CONTROL_SITE_DISPATCH_TOKEN` is saved).
+- [x] In `browser-control-mcp`: `notify-site.yml` + `BROWSER_CONTROL_SITE_DISPATCH_TOKEN`, tried with 1.19.2.
 
 **Phase 5: Launch**
 
