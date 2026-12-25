@@ -48,7 +48,10 @@ export const getInstallCommand = defineTool({
       if (list) list.open = true
       shown = `install-method-${methodId}`
     }
-    document.getElementById(shown)?.scrollIntoView()
+    const show = () => document.getElementById(shown)?.scrollIntoView()
+    show()
+    // React renders the tab in a microtask. One of another height moves the row.
+    queueMicrotask(show)
 
     const others = available.filter((id) => id !== methodId)
     return text(
