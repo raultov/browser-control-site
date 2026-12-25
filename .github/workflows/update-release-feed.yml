@@ -1,0 +1,86 @@
+name: Update release feed
+
+# Keeps the site in step with the releases of raultov/browser-control-mcp: the
+# release notes on the page, the version in the hero and the JSON-LD, llms.txt
+# and sitemap.xml. It commits straight to master, and Cloudflare Pages deploys
+# that push.
+#
+# Runs when:
+#   - the release workflow of browser-control-mcp sends `upstream-release`, once
+#     a stable release is out. The README of this repo has the job to add there
+#   - somebody starts it by hand, to refresh the feed or repeat a missed release
+#   - the daily schedule finds a release that no dispatch announced
+
+on:
+  repository_dispatch:
+    types: [upstream-release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to wait for, such as 1.20.0. Optional.'
+        required: false
+        type: string
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  # Two releases in a row wait for each other, so that neither is lost.
+  group: update-release-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Update the feed
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECT_VERSION: ${{ github.event.client_payload.version || inputs.version }}
+        run: node scripts/sync-release-feed.mjs
+
+      # A push made with this token starts no other workflow, so the checks of
+      # ci.yml run here. The build skips its `prebuild` hook, which would fetch
+      # the feed again.
+      - name: Check
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          pnpm lint
+          pnpm test
+          pnpm typecheck:functions
+          pnpm audit:webmcp
+          pnpm --config.enable-pre-post-scripts=false build
+          pnpm audit:agentic
+
+      - name: Commit and push
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package.json public/llms.txt public/sitemap.xml src/data/updates.json
+          git commit -m "$MESSAGE"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin master && git push origin HEAD:master; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo '::error::Could not push the release feed to master'
+          exit 1

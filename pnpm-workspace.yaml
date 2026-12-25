@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# eslint-plugin-react 7.37 still caps its peer range at ESLint 9; it works on 10.
+peerDependencyRules:
+  allowedVersions:
+    'eslint-plugin-react>eslint': '10'

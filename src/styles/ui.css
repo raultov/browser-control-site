@@ -1,0 +1,286 @@
+/* Section heading */
+
+.head {
+  max-width: 760px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.head__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.head__title {
+  font-size: clamp(1.625rem, 3.9vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.head__text {
+  margin-top: 16px;
+  font-size: 1.125rem;
+}
+
+/* Wide: the text stands next to the title, from its first line. */
+@media (min-width: 1000px) {
+  .head {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: baseline;
+    column-gap: 48px;
+    max-width: none;
+  }
+
+  .head__eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .head > .head__text {
+    margin-top: 0;
+  }
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+
+/* Column: a hairline, a title and some text. The page has no boxes around
+   text; only code, the window and the debugger have a frame. */
+
+.columns {
+  display: grid;
+  gap: 40px 48px;
+}
+
+.column {
+  min-width: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.column > .icon {
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+.column__title {
+  margin-bottom: 8px;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+}
+
+.column p + p {
+  margin-top: 10px;
+}
+
+/* Split: what it is on the left, the detail on the right. */
+
+.split {
+  display: grid;
+  gap: 16px;
+  padding-block: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* As tall a line as the text next to it, so both stand on one baseline. */
+.split__title {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.split__body {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+  }
+}
+
+/* Buttons */
+
+.button,
+.copy__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover,
+.copy__button:hover {
+  border-color: var(--text);
+  background: var(--surface-2);
+}
+
+.button--small {
+  padding: 7px 12px;
+  font-size: 0.875rem;
+}
+
+/* Copy button */
+
+.copy {
+  position: relative;
+  display: inline-flex;
+}
+
+.copy__button {
+  padding: 5px 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.copy__status {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: calc(100% + 6px);
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.copy__status:not(:empty) {
+  padding: 4px 10px;
+}
+
+.copy--primary .copy__button {
+  padding: 12px 20px;
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+@media (max-width: 359.98px) {
+  .copy--primary .copy__button {
+    white-space: normal;
+  }
+}
+
+.copy--primary .copy__button:hover {
+  border-color: #ff6a61;
+  background: #ff6a61;
+}
+
+.copy--primary .copy__status {
+  right: auto;
+  left: 0;
+}
+
+/* Code block. The button floats, so that only the first line makes room for it. */
+
+.code {
+  padding: 10px 8px 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.code .copy {
+  float: right;
+  margin-left: 12px;
+}
+
+.code__label {
+  margin-bottom: 8px;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+.code__body {
+  padding-block: 4px;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.code__body code {
+  font-size: inherit;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.tabs__tab {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tabs__tab:hover {
+  color: var(--text);
+}
+
+.tabs__tab[aria-selected='true'] {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Narrow: the tabs fill their rows. */
+@media (max-width: 639.98px) {
+  .tabs {
+    width: 100%;
+  }
+
+  .tabs__tab {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+
+  /* Four are two by two; by itself the row would leave the last one alone. */
+  .tabs:has(> :nth-child(4):last-child) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

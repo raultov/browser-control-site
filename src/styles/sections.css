@@ -1,0 +1,79 @@
+/* Security */
+
+@media (min-width: 900px) {
+  .security {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.security__list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Releases */
+
+.release {
+  display: grid;
+  gap: 8px 32px;
+  padding-block: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.release:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.release__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.release__version {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.release__body {
+  max-width: 78ch;
+}
+
+.release__title {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.release__summary {
+  margin-top: 6px;
+}
+
+.release__changes {
+  margin-top: 8px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 760px) {
+  .release {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .release__meta {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* Community */
+
+.column .column__link {
+  margin-top: 16px;
+}

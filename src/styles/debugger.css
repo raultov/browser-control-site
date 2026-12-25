@@ -1,0 +1,149 @@
+.debugger {
+  display: grid;
+  gap: 16px;
+}
+
+.debugger__screen {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.debugger__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.debugger__file {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+/* All the panels share one cell, which is as tall as the tallest: moving
+   through the steps never changes the height of the page. */
+.debugger__panels {
+  display: grid;
+}
+
+.debugger__panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.debugger__panel[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.debugger__panel .editor {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.debugger__talk {
+  padding: 20px;
+}
+
+.debugger__title {
+  font-size: 1.125rem;
+}
+
+.debugger__text {
+  margin-block: 6px 16px;
+}
+
+/* Narrow: the steps are a row of numbers, and the panel shows the title. */
+.steps {
+  display: flex;
+  gap: 8px;
+}
+
+.steps__tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.steps__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.steps__tab:hover .steps__number {
+  border-color: var(--text);
+}
+
+.steps__tab[aria-selected='true'] .steps__number {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+@media (max-width: 859.98px) {
+  .steps__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .steps__tab:focus-visible {
+    border-radius: 50%;
+  }
+}
+
+@media (min-width: 860px) {
+  /* The selected step, next to it, already says it. */
+  .debugger__title {
+    display: none;
+  }
+
+  .debugger__text {
+    margin-top: 0;
+  }
+
+  .debugger {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .steps {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .steps__tab {
+    padding: 8px 12px 8px 8px;
+    border-radius: var(--radius);
+  }
+
+  .steps__tab:hover,
+  .steps__tab[aria-selected='true'] {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+}

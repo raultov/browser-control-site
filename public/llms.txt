@@ -1,0 +1,248 @@
+# Browser Control
+
+> browser-control-mcp is an MCP server that lets an AI agent control and debug real Chrome and Firefox: breakpoints, call frames, stepping, navigation, input, screenshots, console and network. One native binary, MIT license, version 1.19.2 (2026-12-25).
+
+- [Source and full README](https://github.com/raultov/browser-control-mcp#readme)
+- [npm package](https://www.npmjs.com/package/@raultov/browser-control-mcp), [crate](https://crates.io/crates/browser-control-mcp), [releases](https://github.com/raultov/browser-control-mcp/releases)
+- Always use the scoped npm name, `@raultov/browser-control-mcp`. The unscoped `browser-control-mcp` on npm is a different, unrelated project.
+
+## Install
+
+Prompt for an agent that can run commands:
+
+```
+Install and set up the browser-control-mcp MCP server on this machine. Do not launch Chrome or Firefox yourself: the server launches and manages them.
+
+1. Install the server binary with the first method that works on this OS:
+   - Homebrew available (macOS/Linux): brew install raultov/tap/browser-control-mcp
+   - Node.js >= 14 available (any OS): npm install -g @raultov/browser-control-mcp
+   - macOS/Linux fallback: curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh
+   - Windows fallback: download and run the .msi from https://github.com/raultov/browser-control-mcp/releases/latest
+   Verify with: browser-control-mcp --version (add the install dir to PATH if it is not found).
+
+2. Register the MCP server with every AI client you detect on this machine:
+   - Claude Code: claude mcp add --scope user browser-control-mcp browser-control-mcp
+   - opencode: merge into ~/.config/opencode/opencode.json —
+     "mcp": { "browser-control-mcp": { "type": "local", "command": ["browser-control-mcp"] } }
+   - Codex CLI: append to ~/.codex/config.toml —
+     [mcp_servers.browser-control-mcp]
+     command = "browser-control-mcp"
+   - Any other MCP-capable client (Cursor, Windsurf, VS Code, ...): add it with its own MCP settings, command "browser-control-mcp" with no arguments.
+
+3. Report what you installed and which clients you configured, and remind me to restart each client so the MCP server loads. Do not enable --user-profile or --allow-cookie-import unless I ask for them.
+```
+
+### macOS
+
+- Homebrew: Fetches the pre-compiled binary from GitHub Releases, and `brew upgrade` keeps you current. Apple Silicon and Intel.
+  - `brew install raultov/tap/browser-control-mcp`
+- npm / npx: Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.
+  - `npm install -g @raultov/browser-control-mcp`
+  - `npx -y @raultov/browser-control-mcp`
+- Shell installer: Installs to `~/.cargo/bin`.
+  - `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh`
+- Cargo: If you already have Rust.
+  - `cargo install browser-control-mcp`
+  - `cargo binstall browser-control-mcp`
+- Manual download: The `aarch64-apple-darwin` or `x86_64-apple-darwin` `.tar.xz` archive. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
+
+### Linux
+
+The binaries need glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and newer.
+
+- npm / npx: Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.
+  - `npm install -g @raultov/browser-control-mcp`
+  - `npx -y @raultov/browser-control-mcp`
+- Shell installer: Installs to `~/.cargo/bin`.
+  - `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh`
+- Homebrew: If you already use Homebrew on Linux.
+  - `brew install raultov/tap/browser-control-mcp`
+- Cargo: If you already have Rust.
+  - `cargo install browser-control-mcp`
+  - `cargo binstall browser-control-mcp`
+- Manual download: The `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu` `.tar.xz` archive. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
+
+### Windows
+
+- npm / npx: Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.
+  - `npm install -g @raultov/browser-control-mcp`
+  - `npx -y @raultov/browser-control-mcp`
+- MSI installer: Download the `.msi` file and double-click it. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
+- PowerShell installer: A one-liner, no download by hand.
+  - `powershell -ExecutionPolicy Bypass -c "irm https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.ps1 | iex"`
+- Cargo: If you already have Rust.
+  - `cargo install browser-control-mcp`
+  - `cargo binstall browser-control-mcp`
+- Manual download: The `x86_64-pc-windows-msvc` `.zip` archive. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
+
+### Docker (amd64)
+
+Chrome and Firefox come inside the image, which is amd64 only.
+
+- Build and run the image: The container speaks MCP over stdio, so your client starts it like any other command.
+  - `git clone https://github.com/raultov/browser-control-mcp && cd browser-control-mcp`
+  - `docker build -t browser-control-mcp .`
+  - `docker run -i --rm browser-control-mcp --headless`
+
+### From source
+
+Needs a Rust toolchain.
+
+- Build it yourself: A release build, copied to `~/.cargo/bin`.
+  - `git clone https://github.com/raultov/browser-control-mcp && cd browser-control-mcp`
+  - `make install`
+  - `cargo install --path . --locked`
+
+## Add it to an AI client
+
+### Claude Code
+
+Run it in a terminal:
+
+```
+claude mcp add --scope user browser-control-mcp -- browser-control-mcp --tool-groups debug
+```
+
+### opencode
+
+Merge into ~/.config/opencode/opencode.json:
+
+```
+{
+  "mcp": {
+    "browser-control-mcp": {
+      "type": "local",
+      "command": ["browser-control-mcp", "--tool-groups", "debug"]
+    }
+  }
+}
+```
+
+### Codex CLI
+
+Append to ~/.codex/config.toml:
+
+```
+[mcp_servers.browser-control-mcp]
+command = "browser-control-mcp"
+args = ["--tool-groups", "debug"]
+```
+
+### Other clients
+
+Add to the MCP settings of your client:
+
+```
+{
+  "mcpServers": {
+    "browser-control-mcp": {
+      "command": "browser-control-mcp",
+      "args": ["--tool-groups", "debug"]
+    }
+  }
+}
+```
+
+`--tool-groups debug` lists the JavaScript debugger tools. For Firefox add `--browser firefox`, or let the agent open it with `open_instance`.
+
+## What it does
+
+- Chrome and Firefox, same calls: One server drives both, and several of each at once. Your agent reproduces a bug in one and checks it in the other without learning a second set of tools.
+- Snapshots that fit the context: A page outline stops at 50,000 characters, and `find_in_snapshot` searches the rest. Its element refs work in every tool that takes a selector.
+- Replies that say what happened: After a click or a key the reply tells how the page reacted, and names the tab, download, dialog or error that came with it. A covered element fails at once, naming what covers it.
+- Console, network, WebSockets: Messages, requests and WebSocket frames of the page, its workers and its frames of another origin, one line each.
+- Performance and page audits: Web vitals with what explains them, accessibility, SEO and best-practices checks on both browsers, and Lighthouse-style scores from 0 to 100.
+- Secrets stay out of the chat: Give it a file of known values: every reply shows them masked, and the agent can still type them into a form. Credential headers are hidden by default.
+
+## Browsers
+
+- Chrome and Chromium: Chrome DevTools Protocol. Validated with Google Chrome 158 on Linux. Only here: `pause_on_load`, `record_video`, `virtual_authenticator`, cookie import and the WebMCP tools.
+- Firefox: WebDriver BiDi, plus the Firefox Remote Debugging Protocol for the debugger. Validated with Firefox 162 on Linux. Partial here: breakpoints by URL only, performance metrics from the Web Performance APIs, some of `emulate`.
+
+## Tools
+
+31 tools are listed by default:
+
+- Browsers and tabs: `open_instance`, `close_instance`, `list_instances`, `restart_browser`, `stop_browser`, `open_tab`, `close_tab`, `list_tabs`, `switch_tab`, `list_downloads`
+- Navigate and wait: `navigate`, `reload`, `scroll`, `wait_for`, `handle_dialog`, `resume`
+- Read the page: `snapshot`, `find_in_snapshot`, `inspect_dom`, `get_css_styles`, `capture_screenshot`
+- Act on it: `click_element`, `fill_input`, `fill_form`, `press_key`, `hover`, `drag`, `evaluate_js`
+- See what happened: `get_console_logs`, `get_network_logs`, `get_issues`
+
+29 more are listed with `--tool-groups <group>`, or `--tool-groups all`:
+
+- `debug` (JavaScript debugger): `set_breakpoint`, `remove_breakpoint`, `step_over`, `step_into`, `step_out`, `call_stack`, `evaluate_on_call_frame`, `pause_on_exceptions`, `search_scripts`, `pause_on_load`. Only a debugging session needs them.
+- `storage` (Cookies and web storage): `cookies`, `web_storage`. They read and change session tokens.
+- `files` (Files): `upload_file`, `save_pdf`, `record_video`. They read and write files of your machine.
+- `raw` (Raw protocol): `send_cdp_command`, `send_bidi_command`, `send_rdp_request`, `get_custom_events`. They do anything the protocol allows.
+- `perf` (Performance and audits): `get_performance_metrics`, `profile_page_performance`, `audit_page`, `lighthouse_report`. Only an audit needs them.
+- `emulation` (Emulation): `emulate`, `virtual_authenticator`. Only a test of other devices, settings or passkeys needs them.
+- `network` (Network mocks): `mock_route`, `list_routes`, `remove_route`, `set_offline`. They change what the page receives.
+
+## Comparison
+
+Measured on 2026-12-20 with browser-control-mcp 1.13.0. The same client ran the same tasks on Chrome 158, headless, on Linux. Every outcome was checked in the page, not taken from the reply. Tokens are estimated as characters divided by 4. [All the rows](https://browsercontrol.dev/#comparison), [method](https://github.com/raultov/browser-control-mcp#comparison-with-playwright-mcp-chrome-devtools-mcp-and-selenium-mcp).
+
+|  | browser-control-mcp 1.13.0 | Playwright MCP 0.0.88 | chrome-devtools-mcp 1.17.0 | Selenium MCP 0.1.0 |
+| --- | --- | --- | --- | --- |
+| JavaScript debugger | yes: Chrome and Firefox (Pause on load: Chrome. `--tool-groups debug`) | no | no (Logpoints, which log and never pause) | no |
+| Firefox | yes: Next to Chrome, same tools | yes: One browser per server | no | yes: One browser per server (`--browser firefox`, or `edge`) |
+| Several browsers and instances at once | yes | no | no | no |
+| Telemetry | None | None found | Usage statistics on by default (Traced URLs sent to CrUX; an npm update check) | Selenium Manager's usage statistics, daily, on by default (`SE_AVOID_STATS`) |
+| Single native binary | yes | no | no | no: Node.js, plus the WebDriver driver Selenium Manager downloads (`chromedriver`, `geckodriver` or `msedgedriver`) |
+| Tool list, default tools | 5,130 tokens (6,757 with the debugger) | 5,733 tokens | 9,997 tokens | 2,082 tokens |
+| Snapshot of MDN `<input>` | 12,560 tokens (Cut, searchable) | 160,298 tokens | 76,189 tokens | 18,995 tokens (Without the text; 73,436 with it. Its navigation there fails ("Cannot find context"), though the page loads) |
+| Start, until it answers MCP `initialize` | 4 ms | 204 ms (480 ms with `npx`) | 133 ms (406 ms with `npx`) | 134 ms |
+| Memory of the server, idle | 15 MB | 117 MB | 86 MB | 86 MB |
+
+## Security
+
+### By default
+
+- No telemetry.
+- Values of cookies and web storage are hidden unless the agent asks for them, and the tools that read them are opt-in.
+- Credential headers and request bodies are redacted in the network log. Only standard headers known to carry no credential show their value.
+- Files are read and written only under the working and temporary directories, or the ones you name with `--upload-root`.
+- Downloads stay in the folder of their own browser instance and never replace a file.
+- Logs carry tool names, ids and sizes, never payloads or cookies.
+
+### Only if you turn it on
+
+- `--local` limits navigation to local addresses.
+- `--secrets` masks the values of a file in every reply.
+- `--allow-cookie-import` copies your real Chrome cookies into an isolated profile. The agent must ask you first.
+- `--user-profile` uses your default Chrome profile.
+- `--tool-groups raw` lists the tools that send raw protocol commands.
+
+### Know the limits
+
+- `--secrets` is a convenience, not a security boundary. It masks whole values only, and nothing inside an image.
+- `--local` checks where the server navigates. Scripts of the page can still go anywhere, and its own requests are not restricted.
+- The debugger port of Firefox gives any local process that reaches it privileged access to that browser. `--no-firefox-debugger` turns it off.
+
+## Latest releases
+
+- [1.19.2](https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.2) (2026-12-25): One fix, for who runs several servers on one machine: each drives its own Chrome. A server that launches Chrome while another program does the same no longer ends up driving that program's Chrome, its tabs and cookies included. The port of the new Chrome was picked before launching it, and the other's could take it first; Chrome now picks it itself.
+- [1.19.1](https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.1) (2026-12-25): The same server as 1.19.0, which is not on crates.io. Its CI failed on Windows, in two unit tests that raced with their mock. The tests are fixed, and no tool changes.
+- [1.19.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.0) (2026-12-25): Ten fixes and no new tool. A page paused in the debugger goes on when the server leaves its Chrome, and a pause ends with the frame its page reloads or removes.
+- [1.18.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.18.0) (2026-12-24): Four additions and no new tool. `open_tab` opens an isolated tab, a new visitor's, without starting another browser; `navigate` and `reload` take a script that runs before the page's own; a mocked route answers with a file; and each WebSocket frame has its time.
+- [1.17.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.17.0) (2026-12-23): Eleven fixes and no new tool. WebMCP works again on Chrome 158 and 159, `search_scripts` lists every match, and on Chrome `get_css_styles` reads an element in a frame of another origin.
+- [1.16.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.16.0) (2026-12-22): `emulate` on Firefox takes the colour scheme, reduced motion, print media and network throttling. So a test on a slow network or in the dark theme runs on both browsers. Firefox's touch and CPU are not emulated: those options still fail, each saying why.
+
+## This site for agents
+
+- MCP endpoint: `POST https://browsercontrol.dev/mcp`. Streamable HTTP, stateless, no authentication. It gives facts about browser-control-mcp; it does not control a browser.
+- Claude Code: `claude mcp add --transport http browser-control-site https://browsercontrol.dev/mcp`
+- In a browser with WebMCP, https://browsercontrol.dev registers the same tools and `get-install-command`.
+
+Tools:
+
+- `get-client-config`: Returns what adds an installed browser-control-mcp to an AI client: a command for Claude Code, or the JSON or TOML to merge into the settings of opencode, Codex CLI or another MCP client.
+- `get-latest-releases`: Returns the latest releases of browser-control-mcp, newest first: version, date and what changed.
+- `compare-with-alternatives`: Compares browser-control-mcp with Playwright MCP, chrome-devtools-mcp and Selenium MCP on one topic. Also covers what the others do better. Figures measured on 2026-12-20 with version 1.13.0.
+- `get-install-command` (WebMCP only): Returns the commands that install browser-control-mcp on an operating system, and shows them on the page: it opens the tab of that system and scrolls to it.
+
+## Support
+
+- [GitHub Issues](https://github.com/raultov/browser-control-mcp/issues): bugs and feature requests
+- [Discord](https://discord.gg/JDfcmD73A): questions and announcements

@@ -1,0 +1,7 @@
+dist/
+.ssr/
+.lighthouse/
+node_modules/
+pnpm-lock.yaml
+public/llms.txt
+src/data/updates.json

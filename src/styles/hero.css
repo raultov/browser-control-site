@@ -1,0 +1,298 @@
+.hero {
+  padding-block: clamp(48px, 7vw, 104px) clamp(56px, 7vw, 96px);
+}
+
+.hero__inner {
+  display: grid;
+  gap: 48px;
+}
+
+.hero__release {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.hero__release a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.hero__release a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.hero__title {
+  margin-top: 20px;
+  font-size: clamp(1.875rem, 8.7vw, 3.375rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.hero__lead {
+  max-width: 56ch;
+  margin-top: 22px;
+  font-size: 1.125rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero__hint {
+  max-width: 58ch;
+  margin-top: 18px;
+  color: var(--text-3);
+  font-size: 0.9375rem;
+}
+
+/* The logo as a frame: thick border, title bar, and the corner that the cursor
+   takes. The mask leaves that corner out of the border. */
+.window {
+  --line: 5px;
+
+  min-width: 0;
+}
+
+.window__frame {
+  position: relative;
+  padding: var(--line) var(--line) 26px;
+}
+
+.window__frame::before {
+  position: absolute;
+  inset: 0;
+  border: var(--line) solid var(--text);
+  border-radius: 26px;
+  content: '';
+  pointer-events: none;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 76px) no-repeat,
+    linear-gradient(#000 0 0) left / calc(100% - 92px) 100% no-repeat;
+}
+
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 20px 12px;
+  border-bottom: 4px solid var(--text);
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.window__buttons {
+  width: 42px;
+  height: 10px;
+  background: radial-gradient(circle at 5px 5px, var(--text) 4.5px, transparent 5px) 0 0 / 16px 10px;
+}
+
+.window__cursor {
+  position: absolute;
+  right: 2px;
+  bottom: -16px;
+  width: 70px;
+  height: 70px;
+  fill: var(--text);
+  stroke: var(--text);
+  stroke-linejoin: round;
+  stroke-width: 7px;
+}
+
+.window__caption {
+  margin-top: 20px;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+.window__caption a {
+  white-space: nowrap;
+}
+
+.window .editor {
+  padding-block: 16px 10px;
+}
+
+.window .call {
+  padding: 10px 20px 0;
+}
+
+/* Next to the frame, the bar of the paused line would look like a dent. */
+.window .editor__line--paused {
+  box-shadow: none;
+}
+
+/* The code of the demo, as a debugger shows it. */
+.editor {
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.9;
+}
+
+.editor__line {
+  display: flex;
+}
+
+.editor__gutter {
+  position: relative;
+  flex: none;
+  width: 56px;
+  padding-right: 14px;
+  color: var(--text-3);
+  text-align: right;
+}
+
+.editor__dot {
+  position: absolute;
+  top: calc(50% - 6px);
+  left: 15px;
+  width: 12px;
+  height: 12px;
+}
+
+.editor__code {
+  font-size: inherit;
+  white-space: pre-wrap;
+}
+
+.editor__line--paused {
+  background: rgb(240 246 252 / 0.14);
+  box-shadow: inset 3px 0 var(--text);
+}
+
+.editor__line--paused .editor__gutter,
+.editor__line--found .editor__gutter {
+  color: var(--text);
+}
+
+.editor__line--found {
+  background: rgb(240 246 252 / 0.08);
+}
+
+/* A tool call and its reply. */
+.call {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.call__request {
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.call__tool {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.call__reply {
+  margin-top: 4px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Key figures */
+
+.facts__list {
+  border-block: 1px solid var(--border);
+}
+
+.facts__item {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.facts__item + .facts__item {
+  border-top: 1px solid var(--border);
+}
+
+.facts__value {
+  grid-area: 1 / 1;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.facts__label {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.facts__note {
+  margin-top: 16px;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 860px) {
+  .facts__list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .facts__item {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 6px;
+    padding: 28px 24px;
+  }
+
+  .facts__item:first-child {
+    padding-left: 0;
+  }
+
+  .facts__item + .facts__item {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .facts__value {
+    grid-area: auto;
+    order: -1;
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .hero__actions,
+  .hero__actions .copy {
+    display: grid;
+  }
+
+  .editor__gutter {
+    width: 42px;
+    padding-right: 10px;
+  }
+
+  .editor__dot {
+    left: 8px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+  }
+
+  /* Three lines in the narrower column too. */
+  .hero__title {
+    font-size: clamp(2.75rem, 4.35vw, 3.375rem);
+  }
+}

@@ -1,0 +1,128 @@
+/* Header */
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--header);
+}
+
+.header__logo {
+  margin-right: auto;
+}
+
+.nav__list {
+  display: flex;
+  gap: 4px;
+}
+
+.nav__link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Wide: a plain row of links. The rules undo the browser's popover styles. */
+@media (min-width: 900px) {
+  .nav {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
+  }
+
+  .header__menu {
+    display: none;
+  }
+}
+
+/* No room for it next to the logo and the menu. The hero and the footer have it. */
+@media (max-width: 374.98px) {
+  .header__github {
+    display: none;
+  }
+}
+
+/* Narrow: a popover under the header. */
+@media (max-width: 899.98px) {
+  .nav {
+    inset: calc(var(--header) + 4px) var(--gutter) auto;
+    width: auto;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .nav__list {
+    flex-direction: column;
+  }
+
+  .nav__link {
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
+
+/* Footer */
+
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  display: grid;
+  gap: 24px;
+  padding-block: 40px;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer__legal {
+  max-width: 72ch;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .footer__inner {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .footer__links {
+    justify-content: flex-end;
+  }
+
+  .footer__legal {
+    grid-column: 1 / -1;
+  }
+}

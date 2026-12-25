@@ -1,0 +1,124 @@
+/* The one-prompt install */
+
+.prompt {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.prompt__title {
+  margin-bottom: 8px;
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+}
+
+.prompt__details summary {
+  width: fit-content;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.prompt__details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The empty text after the slash keeps the sign out of the accessible name. */
+.prompt__details summary::before {
+  margin-right: 10px;
+  color: var(--text-3);
+  content: '+' / '';
+}
+
+.prompt__details[open] summary::before {
+  content: '–' / '';
+}
+
+.prompt__code {
+  margin-top: 16px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 760px) {
+  .prompt {
+    grid-template-columns: minmax(0, 62ch) auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+
+  .prompt__details {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Steps */
+
+.install__step {
+  display: flex;
+  gap: 0.9em;
+  margin-block: 72px 24px;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+
+.install__number {
+  color: var(--text-3);
+}
+
+.install__panel {
+  margin-top: 24px;
+}
+
+.install__intro {
+  margin-bottom: 24px;
+}
+
+/* Client options */
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.options__toggles,
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.radios__legend {
+  float: left;
+  padding: 0;
+  color: var(--text-3);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--text);
+}

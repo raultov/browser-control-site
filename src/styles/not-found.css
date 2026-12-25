@@ -1,0 +1,22 @@
+/* Styles of 404.html. */
+@import './base.css';
+@import './ui.css';
+
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding-block: 48px;
+}
+
+.not-found__text {
+  max-width: 640px;
+  margin-block: 56px 32px;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
