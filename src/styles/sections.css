@@ -6,10 +6,16 @@
   }
 }
 
-.security__list {
-  display: grid;
-  gap: 12px;
-  margin-top: 14px;
+.security {
+  margin-bottom: 48px;
+}
+
+.security--details {
+  margin-bottom: 0;
+}
+
+.security dd + dd {
+  margin-top: 12px;
 }
 
 /* Releases */
@@ -21,8 +27,14 @@
   border-top: 1px solid var(--border);
 }
 
-.release:last-child {
-  border-bottom: 1px solid var(--border);
+/* The label of the list has a line above, and so has what follows the list. */
+.releases > :first-child > .release {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.releases > :last-child > .release {
+  padding-bottom: 0;
 }
 
 .release__meta {

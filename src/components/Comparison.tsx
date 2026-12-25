@@ -160,7 +160,8 @@ export function Comparison() {
         ))}
         <Disclosure label="How it was measured" hint="The setup, and how tokens are counted">
           <p className="more__text">
-            {measured.setup} <a href={measured.source}>Method and full tables</a>
+            {measured.setup} These are all the rows of the benchmark, whoever does better.{' '}
+            <a href={measured.source}>Method and full tables</a>
           </p>
         </Disclosure>
       </div>
