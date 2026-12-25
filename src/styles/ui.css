@@ -98,6 +98,10 @@
   line-height: inherit;
 }
 
+.split__body .code__label {
+  line-height: 1.6rem;
+}
+
 .split__body {
   display: grid;
   align-content: start;
@@ -204,7 +208,8 @@
 
 /*
  * Code block. The button floats, so that only the first line makes room for it.
- * It is 4px higher than that line, hence the negative margin.
+ * It ends 2px under that line, hence the negative margin; and the second line
+ * can run below it, so the button is low and its focus ring inside.
  */
 
 .code {
@@ -216,7 +221,12 @@
 
 .code .copy {
   float: right;
-  margin: 0 0 -4px 12px;
+  margin: 2px 0 -2px 12px;
+}
+
+.code .copy__button {
+  padding-block: 3px;
+  outline-offset: -2px;
 }
 
 .code__label {

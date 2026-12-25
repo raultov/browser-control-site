@@ -64,6 +64,7 @@
 @media (min-width: 760px) {
   .release {
     grid-template-columns: 130px minmax(0, 1fr);
+    align-items: baseline;
   }
 
   .release__meta {
