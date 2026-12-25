@@ -43,7 +43,7 @@ function installSection() {
     .map(({ label, intro, methods }) => {
       const lines = methods.flatMap(({ title, note, snippets, link }) => [
         `- ${title}: ${note}${link ? ` [${link.label}](${link.href})` : ''}`,
-        ...snippets.map(({ code: command }) => `  - \`${command}\``),
+        ...snippets.map(({ label: purpose, code: command }) => `  - ${purpose}: \`${command}\``),
       ])
       return [`### ${label}`, ...(intro ? [intro] : []), lines.join('\n')].join('\n\n')
     })

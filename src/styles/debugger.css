@@ -143,7 +143,10 @@
 
   .steps__tab:hover,
   .steps__tab[aria-selected='true'] {
-    background: var(--surface-2);
     color: var(--text);
+  }
+
+  .steps__tab[aria-selected='true'] {
+    background: var(--surface-2);
   }
 }

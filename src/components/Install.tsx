@@ -14,7 +14,7 @@ const browserNames: Record<BrowserId, string> = { chrome: 'Chrome', firefox: 'Fi
 function OnePrompt() {
   return (
     <div className="prompt">
-      <div>
+      <div className="prompt__text">
         <h3 className="prompt__title">Let your agent do it</h3>
         <p>
           Paste one prompt into Claude Code, opencode, Codex or any agent that can run commands. It

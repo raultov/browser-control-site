@@ -66,8 +66,9 @@
   border-top: 1px solid var(--border);
 }
 
+/* The margin of the drawing, taken back: its stroke lines up with the text. */
 .column > .icon {
-  margin-bottom: 18px;
+  margin: 0 0 18px -3px;
   color: var(--text);
 }
 

@@ -145,6 +145,11 @@
   font-size: 0.8125rem;
 }
 
+/* As in the charts, only the own column is white. */
+.table .table__server:not(.table__browserControl) {
+  color: var(--text-2);
+}
+
 .table__version {
   display: block;
   color: var(--text-3);
@@ -174,7 +179,7 @@
   color: var(--text-3);
 }
 
-.cell__text {
+.table__browserControl .cell__text {
   color: var(--text);
 }
 
@@ -190,6 +195,16 @@
   color: var(--text-3);
   font-size: 0.8125rem;
   font-weight: 400;
+}
+
+.cell__text code,
+.cell__detail code {
+  color: inherit;
+  font-size: 0.925em;
+}
+
+.table--data .cell__text code {
+  font-size: inherit;
 }
 
 .cell__text + .cell__detail,
@@ -270,7 +285,11 @@
   .table__row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
+    column-gap: 12px;
+  }
+
+  .cell {
+    gap: 6px;
   }
 
   .table__corner {

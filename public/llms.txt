@@ -35,15 +35,15 @@ Install and set up the browser-control-mcp MCP server on this machine. Do not la
 ### macOS
 
 - Homebrew: Fetches the pre-compiled binary from GitHub Releases, and `brew upgrade` keeps you current. Apple Silicon and Intel.
-  - `brew install raultov/tap/browser-control-mcp`
+  - Install with Homebrew: `brew install raultov/tap/browser-control-mcp`
 - npm / npx: Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.
-  - `npm install -g @raultov/browser-control-mcp`
-  - `npx -y @raultov/browser-control-mcp`
+  - Install the command: `npm install -g @raultov/browser-control-mcp`
+  - Or run it once, nothing to install: `npx -y @raultov/browser-control-mcp`
 - Shell installer: Installs to `~/.cargo/bin`.
-  - `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh`
+  - Install with curl: `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh`
 - Cargo: If you already have Rust.
-  - `cargo install browser-control-mcp`
-  - `cargo binstall browser-control-mcp`
+  - Compile from crates.io: `cargo install browser-control-mcp`
+  - Or fetch the pre-compiled binary with cargo-binstall: `cargo binstall browser-control-mcp`
 - Manual download: The `aarch64-apple-darwin` or `x86_64-apple-darwin` `.tar.xz` archive. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
 
 ### Linux
@@ -51,28 +51,28 @@ Install and set up the browser-control-mcp MCP server on this machine. Do not la
 The binaries need glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and newer.
 
 - npm / npx: Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.
-  - `npm install -g @raultov/browser-control-mcp`
-  - `npx -y @raultov/browser-control-mcp`
+  - Install the command: `npm install -g @raultov/browser-control-mcp`
+  - Or run it once, nothing to install: `npx -y @raultov/browser-control-mcp`
 - Shell installer: Installs to `~/.cargo/bin`.
-  - `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh`
+  - Install with curl: `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.sh | sh`
 - Homebrew: If you already use Homebrew on Linux.
-  - `brew install raultov/tap/browser-control-mcp`
+  - Install with Homebrew: `brew install raultov/tap/browser-control-mcp`
 - Cargo: If you already have Rust.
-  - `cargo install browser-control-mcp`
-  - `cargo binstall browser-control-mcp`
+  - Compile from crates.io: `cargo install browser-control-mcp`
+  - Or fetch the pre-compiled binary with cargo-binstall: `cargo binstall browser-control-mcp`
 - Manual download: The `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu` `.tar.xz` archive. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
 
 ### Windows
 
 - npm / npx: Needs Node.js 14 or later to install. The package fetches the pre-compiled binary for your platform.
-  - `npm install -g @raultov/browser-control-mcp`
-  - `npx -y @raultov/browser-control-mcp`
+  - Install the command: `npm install -g @raultov/browser-control-mcp`
+  - Or run it once, nothing to install: `npx -y @raultov/browser-control-mcp`
 - MSI installer: Download the `.msi` file and double-click it. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
 - PowerShell installer: A one-liner, no download by hand.
-  - `powershell -ExecutionPolicy Bypass -c "irm https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.ps1 | iex"`
+  - Install with PowerShell: `powershell -ExecutionPolicy Bypass -c "irm https://github.com/raultov/browser-control-mcp/releases/latest/download/browser-control-mcp-installer.ps1 | iex"`
 - Cargo: If you already have Rust.
-  - `cargo install browser-control-mcp`
-  - `cargo binstall browser-control-mcp`
+  - Compile from crates.io: `cargo install browser-control-mcp`
+  - Or fetch the pre-compiled binary with cargo-binstall: `cargo binstall browser-control-mcp`
 - Manual download: The `x86_64-pc-windows-msvc` `.zip` archive. [Open the Releases page](https://github.com/raultov/browser-control-mcp/releases)
 
 ### Docker (amd64)
@@ -80,18 +80,18 @@ The binaries need glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and ne
 Chrome and Firefox come inside the image, which is amd64 only.
 
 - Build and run the image: The container speaks MCP over stdio, so your client starts it like any other command.
-  - `git clone https://github.com/raultov/browser-control-mcp && cd browser-control-mcp`
-  - `docker build -t browser-control-mcp .`
-  - `docker run -i --rm browser-control-mcp --headless`
+  - Get the source: `git clone https://github.com/raultov/browser-control-mcp && cd browser-control-mcp`
+  - Build the image: `docker build -t browser-control-mcp .`
+  - Run it: `docker run -i --rm browser-control-mcp --headless`
 
 ### From source
 
 Needs a Rust toolchain.
 
 - Build it yourself: A release build, copied to `~/.cargo/bin`.
-  - `git clone https://github.com/raultov/browser-control-mcp && cd browser-control-mcp`
-  - `make install`
-  - `cargo install --path . --locked`
+  - Get the source: `git clone https://github.com/raultov/browser-control-mcp && cd browser-control-mcp`
+  - Build and install: `make install`
+  - Or without make: `cargo install --path . --locked`
 
 ## Add it to an AI client
 

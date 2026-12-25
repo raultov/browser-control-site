@@ -49,10 +49,13 @@
 
 @media (min-width: 760px) {
   .prompt {
-    grid-template-columns: minmax(0, 62ch) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
     gap: 24px 48px;
+  }
+
+  .prompt__text {
+    max-width: 62ch;
   }
 
   .prompt__details {
