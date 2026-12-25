@@ -46,8 +46,8 @@ Build one English-only static landing site for `browser-control-mcp` (MIT, stabl
 ## 6. Release Feed Automation
 
 - `update-release-feed.yml` follows `raultov/browser-control-mcp` (`repository_dispatch` `upstream-release`, `workflow_dispatch`, daily cron `17 6 * * *`), skipping release candidates.
-- **Pending in `browser-control-mcp`:** the `notify-site` job (needs `announce`, stable tags only) and a fine-grained PAT for `raultov/browser-control-site` (`Contents: Read and write`) as `BROWSER_CONTROL_SITE_DISPATCH_TOKEN` (expires ≤365 days; cron covers gaps). The job is in this repo's README.
-- Preserve `notify-site` across `cargo-dist` 0.32.0 regenerations (`allow-dirty = ["ci", "msi"]`, document in release guide).
+- In `browser-control-mcp`, `notify-site.yml` sends the event (stable tags only) with a fine-grained PAT for `raultov/browser-control-site` (`Contents: Read and write`), saved as `BROWSER_CONTROL_SITE_DISPATCH_TOKEN`. If it expires, the cron covers gaps.
+- `cargo-dist` generates its job in `release.yml` from `post-announce-jobs` in `dist-workspace.toml`, as it does for the Discord one.
 
 ## 7. Phases
 
@@ -73,7 +73,7 @@ Build one English-only static landing site for `browser-control-mcp` (MIT, stabl
 **Phase 4: Release feed**
 
 - [x] `update-release-feed.yml` + scripts (stable tags only).
-- [ ] In `browser-control-mcp`: `notify-site` + `BROWSER_CONTROL_SITE_DISPATCH_TOKEN`.
+- [ ] In `browser-control-mcp`: push `notify-site.yml` (`BROWSER_CONTROL_SITE_DISPATCH_TOKEN` is saved).
 
 **Phase 5: Launch**
 
@@ -95,7 +95,6 @@ Build one English-only static landing site for `browser-control-mcp` (MIT, stabl
 
 - **Stale benchmarks:** Hand-maintained (feed only syncs Releases/CHANGELOG), and already measured on 1.13.0 with 1.19.2 out; mitigate with visible date + refresh rule.
 - **Origin Trial:** Per-origin token; Chrome's WebMCP trial may change or expire.
-- **`cargo-dist` overwrites:** Regenerating `release.yml` can drop `notify-site`.
-- **PAT expiry:** ≤365 days; daily cron bridges gaps.
+- **PAT expiry:** `notify-site` fails from then on; daily cron bridges gaps.
 - **Strict CSP (`'self'`):** Breaks external badges, widgets, fonts, or images unless self-hosted. Cloudflare features that inject scripts break it too: keep them off (README, "Deploy").
 - **Lighthouse quirks:** Extensions cause accessibility false positives (`--disable-extensions`).

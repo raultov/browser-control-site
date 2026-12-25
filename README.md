@@ -46,32 +46,12 @@ The two Lighthouse audits use the local build unless you give them a URL.
 
 `.github/workflows/update-release-feed.yml` updates `src/data/updates.json` from the CHANGELOG and the GitHub releases of browser-control-mcp, bumps the version of this package and commits to `master`. Release candidates are left out. It runs once a day, by hand, or when browser-control-mcp says it has a release.
 
-For that last one, browser-control-mcp needs:
+For that last one, the release workflow of browser-control-mcp runs its `notify-site.yml` after each stable release. It needs a fine-grained token for `raultov/browser-control-site` with _Contents: read and write_, saved in browser-control-mcp as the secret `BROWSER_CONTROL_SITE_DISPATCH_TOKEN`. GitHub creates such a token with or without an expiry date. Once it expires, that job fails and the daily run covers for it until there is a new one.
 
-1. A fine-grained token for `raultov/browser-control-site` with _Contents: read and write_, saved in browser-control-mcp as the secret `BROWSER_CONTROL_SITE_DISPATCH_TOKEN`. It expires after a year at most; until it is renewed, the daily run covers for it.
-2. This job at the end of its `.github/workflows/release.yml`. `allow-dirty = ["ci", "msi"]` keeps cargo-dist from removing it.
+To try a token, send a release again. The site already has it, so nothing changes:
 
-```yaml
-# Hand-added (kept by allow-dirty = ["ci"]): tells browsercontrol.dev about a stable release.
-notify-site:
-  needs:
-    - announce
-  if: ${{ always() && needs.announce.result == 'success' && startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-') }}
-  runs-on: ubuntu-latest
-  permissions: {}
-  steps:
-    - name: Send upstream-release to raultov/browser-control-site
-      env:
-        GH_TOKEN: ${{ secrets.BROWSER_CONTROL_SITE_DISPATCH_TOKEN }}
-        TAG: ${{ github.ref_name }}
-      run: |
-        if [ -z "$GH_TOKEN" ]; then
-          echo "::error::BROWSER_CONTROL_SITE_DISPATCH_TOKEN is not set; the site will find this release on its daily run"
-          exit 1
-        fi
-        gh api repos/raultov/browser-control-site/dispatches \
-          -f event_type=upstream-release \
-          -f "client_payload[version]=${TAG#v}"
+```bash
+gh workflow run notify-site.yml -R raultov/browser-control-mcp -f tag=v1.19.2
 ```
 
 ## Deploy
@@ -92,7 +72,7 @@ After a deploy, run `pnpm audit:agentic https://browsercontrol.dev` and `pnpm au
 ## Pending
 
 - [ ] **WebMCP Origin Trial token.** Until then only a Chrome started with the WebMCP flags sees the tools of the page. Request it for `https://browsercontrol.dev` at <https://developer.chrome.com/origintrials/> and paste it into `webMcpOriginTrialToken` in `src/data/site.ts`.
-- [ ] **The `notify-site` job and its token**, as above.
+- [ ] **`notify-site.yml` of browser-control-mcp:** push it. Its token is already saved there.
 - [ ] **Benchmarks of 1.19.2.** The page shows those of 1.13.0, with their date.
 - [ ] **Links from browser-control-mcp:** `homepage` in `Cargo.toml` (npm shows that one) and `package.json`, a link in its README, and the website field of the GitHub repository.
 - [ ] **Search Console:** submit `https://browsercontrol.dev/sitemap.xml`.

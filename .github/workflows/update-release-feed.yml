@@ -7,7 +7,7 @@ name: Update release feed
 #
 # Runs when:
 #   - the release workflow of browser-control-mcp sends `upstream-release`, once
-#     a stable release is out. The README of this repo has the job to add there
+#     a stable release is out. Its notify-site.yml does it
 #   - somebody starts it by hand, to refresh the feed or repeat a missed release
 #   - the daily schedule finds a release that no dispatch announced
 
