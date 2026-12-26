@@ -17,7 +17,7 @@ const result = await withTarget(process.argv[2], (url) =>
   lighthouse(url, {
     name: 'agentic',
     categories: ['agentic-browsing'],
-    // WebMCP is behind these until the origin has its Origin Trial token.
+    // The Origin Trial token works only on the live site, not on a local build.
     chromeFlags: ['--enable-features=WebMCP,WebMCPTesting,DevToolsWebMCPSupport'],
   }),
 )

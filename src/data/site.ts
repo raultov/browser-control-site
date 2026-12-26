@@ -21,9 +21,10 @@ export const site = {
 } as const
 
 /**
- * Chrome Origin Trial token for WebMCP. PENDING: request it for
- * https://browsercontrol.dev at https://developer.chrome.com/origintrials/ and
- * paste it here. The build adds the <meta http-equiv="origin-trial"> tag only
- * when this is set. The token is public: every visitor receives it.
+ * Chrome Origin Trial token for WebMCP, for https://browsercontrol.dev. Expires
+ * on 2027-05-25: renew it at https://developer.chrome.com/origintrials/. The
+ * build adds the <meta http-equiv="origin-trial"> tag only when this is set.
+ * The token is public: every visitor receives it.
  */
-export const webMcpOriginTrialToken: string = ''
+export const webMcpOriginTrialToken: string =
+  'AstN7LwhdAr7no+wqT32ZMf3xDriGzBvSmqWb0/7OVdVFqCBYmO71zFSkTtAnnaXPZPjfzoDGrmdLc0mdiWFvAAAAABleyJvcmlnaW4iOiJodHRwczovL2Jyb3dzZXJjb250cm9sLmRldjo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODExMjAzMjAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0='

@@ -68,11 +68,12 @@ Cloudflare Pages builds every push to `master`:
 
 Keep these Cloudflare features off for the domain: JavaScript Detections, Rocket Loader, Email Address Obfuscation and the automatic Web Analytics script. They add scripts to the page that the CSP blocks, and the console fills with errors.
 
+The WebMCP Origin Trial token, `webMcpOriginTrialToken` in `src/data/site.ts`, expires on 2027-05-25. Without a valid one, only a Chrome started with the WebMCP flags sees the tools of the page. Renew it at <https://developer.chrome.com/origintrials/> for `https://browsercontrol.dev`: one for `www` does not work.
+
 After a deploy, run `pnpm audit:agentic https://browsercontrol.dev` and `pnpm audit:lighthouse https://browsercontrol.dev`.
 
 ## Pending
 
-- [ ] **WebMCP Origin Trial token.** Until then only a Chrome started with the WebMCP flags sees the tools of the page. Request it for `https://browsercontrol.dev` at <https://developer.chrome.com/origintrials/> and paste it into `webMcpOriginTrialToken` in `src/data/site.ts`.
 - [ ] **Benchmarks of 1.19.2.** The page shows those of 1.13.0, with their date.
 - [ ] **Links from browser-control-mcp:** `homepage` in `Cargo.toml` (npm shows that one) and `package.json`, a link in its README, and the website field of the GitHub repository.
 - [ ] **Search Console:** submit `https://browsercontrol.dev/sitemap.xml`.
