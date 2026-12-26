@@ -40,7 +40,7 @@ The two Lighthouse audits use the local build unless you give them a URL.
 - **Texts and commands:** edit `src/data/`, run `pnpm build` and commit the `llms.txt` and `sitemap.xml` it writes. When the output of an agent tool should change, run `pnpm audit:webmcp --update` and review the diff.
 - **Release notes:** never by hand. See below.
 - **Closed by default:** a section shows what a visitor scans in seconds. The rest goes in a `Disclosure`, a native `<details>`, so its text is still in the HTML. Never put one inside another or inside a tab: everything is one click away, and the build fails if it is two.
-- **Benchmarks:** they are dated measurements and nothing updates them. After a new `make compare` in browser-control-mcp, copy the tables of its README to `src/data/comparison.ts` and change `measured` and `servers` there. The date is also in the tests, on purpose.
+- **Benchmarks:** they are dated measurements and nothing updates them. In browser-control-mcp, `tests/compare/bench.py` and `footprint.py` measure the figures (not `make compare`, which runs other tasks), and its README gets them by hand. After that, copy the tables of its README to `src/data/comparison.ts` and change `measured` and `servers` there. The date is also in the tests, on purpose.
 - **Nothing inline:** the CSP allows only files of this origin, so no `style=""`, no inline `<script>` or `<style>`, no `data:` URLs and no external badges, fonts or widgets.
 
 ## Release feed
@@ -75,7 +75,6 @@ After a deploy, run `pnpm audit:agentic https://browsercontrol.dev` and `pnpm au
 ## Pending
 
 - [ ] **Benchmarks of 1.19.2.** The page shows those of 1.13.0, with their date.
-- [ ] **Links from browser-control-mcp:** merge its branch `docs/website-links`. npm and crates.io show the new homepage from its next release on.
 
 ## License
 

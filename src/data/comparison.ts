@@ -6,8 +6,9 @@ import type { ComparisonGroup, ComparisonRow, ServerId } from './types'
  * and "Advantages of a native Rust binary", every row and cell of them.
  *
  * These are dated measurements, kept by hand: the release feed does not touch
- * them. After a new `make compare` in browser-control-mcp, copy the tables of
- * its README here and change `measured` and the versions of `servers`.
+ * them. When browser-control-mcp measures them again (bench.py and footprint.py
+ * in tests/compare), copy the tables of its README here and change `measured`
+ * and the versions of `servers`.
  */
 export const measured = {
   date: '2026-12-20',
