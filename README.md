@@ -75,8 +75,7 @@ After a deploy, run `pnpm audit:agentic https://browsercontrol.dev` and `pnpm au
 ## Pending
 
 - [ ] **Benchmarks of 1.19.2.** The page shows those of 1.13.0, with their date.
-- [ ] **Links from browser-control-mcp:** `homepage` in `Cargo.toml` (npm shows that one) and `package.json`, a link in its README, and the website field of the GitHub repository.
-- [ ] **Search Console:** submit `https://browsercontrol.dev/sitemap.xml`.
+- [ ] **Links from browser-control-mcp:** merge its branch `docs/website-links`. npm and crates.io show the new homepage from its next release on.
 
 ## License
 
