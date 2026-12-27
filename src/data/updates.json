@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-27T10:45:49.852Z",
+  "updatedAt": "2026-12-27T15:41:44.216Z",
   "entries": [
+    {
+      "version": "1.20.2",
+      "date": "2026-12-27",
+      "title": "Messages nested deep in JSON are read",
+      "summary": "Console calls on Firefox, and what the raw tools ask for, on both browsers.",
+      "changes": {
+        "Changed": 1,
+        "Fixed": 3
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.2"
+    },
     {
       "version": "1.20.1",
       "date": "2026-12-27",
@@ -51,18 +62,6 @@
         "Changed": 1
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.0"
-    },
-    {
-      "version": "1.18.0",
-      "date": "2026-12-24",
-      "title": "Four additions and no new tool",
-      "summary": "`open_tab` opens an isolated tab, a new visitor's, without starting another browser; `navigate` and `reload` take a script that runs before the page's own; a mocked route answers with a file; and each WebSocket frame has its time.",
-      "changes": {
-        "Added": 4,
-        "Changed": 2,
-        "Fixed": 8
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.18.0"
     }
   ]
 }
