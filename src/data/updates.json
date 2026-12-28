@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-27T15:41:44.216Z",
+  "updatedAt": "2026-12-28T11:40:16.850Z",
   "entries": [
+    {
+      "version": "1.20.3",
+      "date": "2026-12-28",
+      "title": "Fixes only",
+      "summary": "Input on pages whose scripts are off, the active tab staying in front, dialogs that a call waited 10 s for or did not name, closed shadow roots in frames, and a crashed page that pauses again. `search_scripts` gives the URL that `set_breakpoint` takes.",
+      "changes": {
+        "Fixed": 14
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.3"
+    },
     {
       "version": "1.20.2",
       "date": "2026-12-27",
@@ -51,17 +61,6 @@
       "summary": "Its CI failed on Windows, in two unit tests that raced with their mock. The tests are fixed, and no tool changes.",
       "changes": {},
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.1"
-    },
-    {
-      "version": "1.19.0",
-      "date": "2026-12-25",
-      "title": "Ten fixes and no new tool",
-      "summary": "A page paused in the debugger goes on when the server leaves its Chrome, and a pause ends with the frame its page reloads or removes.",
-      "changes": {
-        "Fixed": 10,
-        "Changed": 1
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.0"
     }
   ]
 }
