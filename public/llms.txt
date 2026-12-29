@@ -1,6 +1,6 @@
 # Browser Control
 
-> browser-control-mcp is an MCP server that lets an AI agent control and debug real Chrome and Firefox: breakpoints, call frames, stepping, navigation, input, screenshots, console and network. One native binary, MIT license, version 1.20.3 (2026-12-28).
+> browser-control-mcp is an MCP server that lets an AI agent control and debug real Chrome and Firefox: breakpoints, call frames, stepping, navigation, input, screenshots, console and network. One native binary, MIT license, version 1.21.0 (2026-12-29).
 
 - [Source and full README](https://github.com/raultov/browser-control-mcp#readme)
 - [npm package](https://www.npmjs.com/package/@raultov/browser-control-mcp), [crate](https://crates.io/crates/browser-control-mcp), [releases](https://github.com/raultov/browser-control-mcp/releases)
@@ -222,12 +222,12 @@ Measured on 2026-12-20 with browser-control-mcp 1.13.0. The same client ran the 
 
 ## Latest releases
 
+- [1.21.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.0) (2026-12-29): Fixes only, most of them in what `navigate`, `reload` and `history` moves answer. The URL and the HTTP status of one page, the one the tab ends on, also when a script goes on to another page as the first one loads. A page with an element named like a property of `document` is read as any other, and a right-to-left page is captured as any other.
 - [1.20.3](https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.3) (2026-12-28): Fixes only. Input on pages whose scripts are off, the active tab staying in front, dialogs that a call waited 10 s for or did not name, closed shadow roots in frames, and a crashed page that pauses again. `search_scripts` gives the URL that `set_breakpoint` takes.
 - [1.20.2](https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.2) (2026-12-27): Messages nested deep in JSON are read. Console calls on Firefox, and what the raw tools ask for, on both browsers.
 - [1.20.1](https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.1) (2026-12-27): Fixes only. Input that missed its element inside iframes, what `snapshot` and the tools that read the page list, and what a tab keeps emulating in its frames. `snapshot` no longer takes 10 s on a deeply nested page on Chrome.
 - [1.20.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.0) (2026-12-26): Eleven fixes. What the tools report, input that differs between the two browsers, and logins and ports nobody was told about.
 - [1.19.2](https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.2) (2026-12-25): One fix, for who runs several servers on one machine: each drives its own Chrome. A server that launches Chrome while another program does the same no longer ends up driving that program's Chrome, its tabs and cookies included. The port of the new Chrome was picked before launching it, and the other's could take it first; Chrome now picks it itself.
-- [1.19.1](https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.1) (2026-12-25): The same server as 1.19.0, which is not on crates.io. Its CI failed on Windows, in two unit tests that raced with their mock. The tests are fixed, and no tool changes.
 
 ## This site for agents
 

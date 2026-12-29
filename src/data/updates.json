@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-28T11:40:16.850Z",
+  "updatedAt": "2026-12-29T20:03:26.133Z",
   "entries": [
+    {
+      "version": "1.21.0",
+      "date": "2026-12-29",
+      "title": "Fixes only, most of them in what `navigate`, `reload` and `history` moves answer",
+      "summary": "The URL and the HTTP status of one page, the one the tab ends on, also when a script goes on to another page as the first one loads. A page with an element named like a property of `document` is read as any other, and a right-to-left page is captured as any other.",
+      "changes": {
+        "Fixed": 15
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.0"
+    },
     {
       "version": "1.20.3",
       "date": "2026-12-28",
@@ -53,14 +63,6 @@
         "Changed": 1
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.2"
-    },
-    {
-      "version": "1.19.1",
-      "date": "2026-12-25",
-      "title": "The same server as 1.19.0, which is not on crates.io",
-      "summary": "Its CI failed on Windows, in two unit tests that raced with their mock. The tests are fixed, and no tool changes.",
-      "changes": {},
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.1"
     }
   ]
 }
