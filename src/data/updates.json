@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-29T20:03:26.133Z",
+  "updatedAt": "2026-12-30T16:12:06.734Z",
   "entries": [
+    {
+      "version": "1.21.1",
+      "date": "2026-12-30",
+      "title": "Fixes, and one change for servers that run with `--local`",
+      "summary": "When a script takes a page to an address that is not local after the call that loaded it has answered, the next call on its tab leaves that page and says so.",
+      "changes": {
+        "Added": 1,
+        "Changed": 1,
+        "Fixed": 18
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.1"
+    },
     {
       "version": "1.21.0",
       "date": "2026-12-29",
@@ -52,17 +64,6 @@
         "Changed": 1
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.0"
-    },
-    {
-      "version": "1.19.2",
-      "date": "2026-12-25",
-      "title": "One fix, for who runs several servers on one machine: each drives its own Chrome",
-      "summary": "A server that launches Chrome while another program does the same no longer ends up driving that program's Chrome, its tabs and cookies included. The port of the new Chrome was picked before launching it, and the other's could take it first; Chrome now picks it itself.",
-      "changes": {
-        "Fixed": 1,
-        "Changed": 1
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.19.2"
     }
   ]
 }
