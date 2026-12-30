@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-30T16:12:06.734Z",
+  "updatedAt": "2026-12-30T22:40:26.394Z",
   "entries": [
+    {
+      "version": "1.21.2",
+      "date": "2026-12-30",
+      "title": "Fixes only",
+      "summary": "On Chrome, a tool called while its tab waits for a slow server waits for that page once and acts on it, or fails naming it, and leaves nothing to run later. A launched Chrome loads its pages while the desktop's keyring is locked.",
+      "changes": {
+        "Fixed": 7
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.2"
+    },
     {
       "version": "1.21.1",
       "date": "2026-12-30",
@@ -53,17 +63,6 @@
         "Fixed": 13
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.1"
-    },
-    {
-      "version": "1.20.0",
-      "date": "2026-12-26",
-      "title": "Eleven fixes",
-      "summary": "What the tools report, input that differs between the two browsers, and logins and ports nobody was told about.",
-      "changes": {
-        "Fixed": 11,
-        "Changed": 1
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.0"
     }
   ]
 }
