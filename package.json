@@ -1,7 +1,7 @@
 {
   "name": "browser-control-site",
   "private": true,
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Landing page for browser-control-mcp (https://browsercontrol.dev)",
   "license": "MIT",
   "type": "module",

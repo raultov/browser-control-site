@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-30T22:40:26.394Z",
+  "updatedAt": "2026-12-31T15:26:43.644Z",
   "entries": [
+    {
+      "version": "1.21.3",
+      "date": "2026-12-31",
+      "title": "Fixes only",
+      "summary": "The tools work on a page whose scripts use a browser's name for something of their own, as `class Map`. `profile_page_performance` counts only what the page did, and calls sent at once each get their answer.",
+      "changes": {
+        "Fixed": 11
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.3"
+    },
     {
       "version": "1.21.2",
       "date": "2026-12-30",
@@ -53,16 +63,6 @@
         "Fixed": 3
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.2"
-    },
-    {
-      "version": "1.20.1",
-      "date": "2026-12-27",
-      "title": "Fixes only",
-      "summary": "Input that missed its element inside iframes, what `snapshot` and the tools that read the page list, and what a tab keeps emulating in its frames. `snapshot` no longer takes 10 s on a deeply nested page on Chrome.",
-      "changes": {
-        "Fixed": 13
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.1"
     }
   ]
 }
