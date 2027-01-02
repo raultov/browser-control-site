@@ -40,7 +40,7 @@ The two Lighthouse audits use the local build unless you give them a URL.
 - **Texts and commands:** edit `src/data/`, run `pnpm build` and commit the `llms.txt` and `sitemap.xml` it writes. When the output of an agent tool should change, run `pnpm audit:webmcp --update` and review the diff.
 - **Release notes:** never by hand. See below.
 - **Closed by default:** a section shows what a visitor scans in seconds. The rest goes in a `Disclosure`, a native `<details>`, so its text is still in the HTML. Never put one inside another or inside a tab: everything is one click away, and the build fails if it is two.
-- **Benchmarks:** they are dated measurements and nothing updates them. In browser-control-mcp, `tests/compare/bench.py` and `footprint.py` measure the figures (not `make compare`, which runs other tasks), and its README gets them by hand. After that, copy the tables of its README to `src/data/comparison.ts` and change `measured` and `servers` there. The date is also in the tests, on purpose.
+- **Benchmarks:** they are dated measurements and nothing updates them. In browser-control-mcp, `tests/compare/bench.py` and `footprint.py` measure the figures (not `make compare`, which runs other tasks), and its README gets them by hand. After that, copy the tables of its README to `src/data/comparison.ts` and change `measured` and `servers` there. The feature tables have their own date, `checked`: those scripts do not check them. Both dates are also in the tests, on purpose.
 - **Nothing inline:** the CSP allows only files of this origin, so no `style=""`, no inline `<script>` or `<style>`, no `data:` URLs and no external badges, fonts or widgets.
 
 ## Release feed
@@ -71,10 +71,6 @@ Keep these Cloudflare features off for the domain: JavaScript Detections, Rocket
 The WebMCP Origin Trial token, `webMcpOriginTrialToken` in `src/data/site.ts`, expires on 2027-05-25. Without a valid one, only a Chrome started with the WebMCP flags sees the tools of the page. Renew it at <https://developer.chrome.com/origintrials/> for `https://browsercontrol.dev`: one for `www` does not work.
 
 After a deploy, run `pnpm audit:agentic https://browsercontrol.dev` and `pnpm audit:lighthouse https://browsercontrol.dev`.
-
-## Pending
-
-- [ ] **Benchmarks of 1.19.2.** The page shows those of 1.13.0, with their date.
 
 ## License
 

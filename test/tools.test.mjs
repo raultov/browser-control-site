@@ -53,9 +53,20 @@ describe('compare-with-alternatives', () => {
   it('gives an overview by default, with its date', () => {
     const answer = JSON.parse(call('compare-with-alternatives').text)
     assert.equal(answer.topic, 'overview')
-    assert.equal(answer.measured, '2026-12-20')
-    assert.deepEqual(answer.columns[0], 'browser-control-mcp 1.13.0')
+    assert.equal(answer.measured, '2027-01-02')
+    assert.deepEqual(answer.columns[0], 'browser-control-mcp 1.22.0')
     for (const [label, cells] of Object.entries(answer.rows)) assert.equal(cells.length, 4, label)
+  })
+
+  it('gives the features with their own date, also in the overview', () => {
+    const features = JSON.parse(call('compare-with-alternatives', { topic: 'debugging' }).text)
+    assert.equal(features.measured, '2026-12-20')
+    assert.equal(features.columns[0], 'browser-control-mcp 1.13.0')
+    const overview = JSON.parse(call('compare-with-alternatives').text)
+    assert.match(
+      overview.note,
+      /^Features checked on 2026-12-20 with browser-control-mcp 1\.13\.0\. /,
+    )
   })
 
   it('says what the shortened snapshots mean, wherever it gives their size', () => {

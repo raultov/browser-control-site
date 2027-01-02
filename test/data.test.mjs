@@ -4,7 +4,7 @@ import { loadTs } from '../scripts/load-ts.mjs'
 
 const { defaultTools, defaultToolCount, toolGroups, optInToolCount } =
   await loadTs('src/data/tools.ts')
-const { allRows, charts, comparisonTables, figure, findRow, measured, servers } =
+const { allRows, charts, checked, comparisonTables, figure, findRow, measured, servers } =
   await loadTs('src/data/comparison.ts')
 const { installMethods, platforms, onePromptInstall } = await loadTs('src/data/install.ts')
 const { clientConfig, clientIds } = await loadTs('src/data/clients.ts')
@@ -26,8 +26,20 @@ describe('tools', () => {
 
 describe('comparison', () => {
   it('says when and with which version it was measured', () => {
-    assert.equal(measured.note, 'Measured on 2026-12-20 with browser-control-mcp 1.13.0')
+    assert.equal(measured.note, 'Measured on 2027-01-02 with browser-control-mcp 1.22.0')
     assert.equal(servers[0].version, measured.version)
+  })
+
+  it('keeps the date of the features, which the benchmarks do not check', () => {
+    assert.equal(checked.note, 'Features checked on 2026-12-20 with browser-control-mcp 1.13.0')
+    assert.deepEqual(
+      comparisonTables.map(({ id, dated }) => [id, dated.version]),
+      [
+        ['capabilities', '1.13.0'],
+        ['measurements', '1.22.0'],
+        ['footprint', '1.22.0'],
+      ],
+    )
   })
 
   it('has a cell with content for every server in every row', () => {

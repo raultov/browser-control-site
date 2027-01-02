@@ -11,12 +11,22 @@ import type { ComparisonGroup, ComparisonRow, ServerId } from './types'
  * and the versions of `servers`.
  */
 export const measured = {
-  date: '2026-12-20',
-  version: '1.13.0',
-  note: 'Measured on 2026-12-20 with browser-control-mcp 1.13.0',
+  date: '2027-01-02',
+  version: '1.22.0',
+  note: 'Measured on 2027-01-02 with browser-control-mcp 1.22.0',
   setup:
     'The same client ran the same tasks on Chrome 158, headless, on Linux. Every outcome was checked in the page, not taken from the reply. Tokens are estimated as characters divided by 4.',
   source: `${site.repo}#comparison-with-playwright-mcp-chrome-devtools-mcp-and-selenium-mcp`,
+} as const
+
+/**
+ * `capabilities` has a date of its own: those scripts do not check it. Change
+ * it when the README says that its feature table was checked again.
+ */
+export const checked = {
+  date: '2026-12-20',
+  version: '1.13.0',
+  note: 'Features checked on 2026-12-20 with browser-control-mcp 1.13.0',
 } as const
 
 export const servers: readonly { id: ServerId; name: string; version: string }[] = [
@@ -25,6 +35,13 @@ export const servers: readonly { id: ServerId; name: string; version: string }[]
   { id: 'devtools', name: 'chrome-devtools-mcp', version: '1.17.0' },
   { id: 'selenium', name: 'Selenium MCP', version: '0.1.0' },
 ]
+
+/**
+ * `servers`, with browser-control-mcp at the version a table is about. The
+ * other three had the same version on both dates.
+ */
+export const serversAt = (version: string) =>
+  servers.map((server) => (server.id === 'browserControl' ? { ...server, version } : server))
 
 export const capabilities: readonly ComparisonGroup[] = [
   {
@@ -408,7 +425,7 @@ export const measurements: readonly ComparisonGroup[] = [
         label: 'Tool list, default tools',
         headline: true,
         cells: {
-          browserControl: { text: '5,130 tokens', detail: '6,757 with the debugger' },
+          browserControl: { text: '5,124 tokens', detail: '6,752 with the debugger' },
           playwright: { text: '5,733 tokens' },
           devtools: { text: '9,997 tokens' },
           selenium: { text: '2,082 tokens' },
@@ -427,7 +444,7 @@ export const measurements: readonly ComparisonGroup[] = [
       {
         label: 'Tool list, every opt-in tool on',
         cells: {
-          browserControl: { text: '11,912 tokens' },
+          browserControl: { text: '11,906 tokens' },
           playwright: { text: '12,867 tokens' },
           devtools: { text: '18,314 tokens' },
           selenium: { text: '3,868 tokens' },
@@ -436,35 +453,35 @@ export const measurements: readonly ComparisonGroup[] = [
       {
         label: 'Snapshot of Hacker News',
         cells: {
-          browserControl: { text: '4,036 tokens' },
-          playwright: { text: '10,766 tokens' },
-          devtools: { text: '6,017 tokens' },
+          browserControl: { text: '3,864 tokens' },
+          playwright: { text: '10,428 tokens' },
+          devtools: { text: '5,769 tokens' },
           selenium: {
-            text: '1,534 tokens',
-            detail: 'Without the text; 6,507 with it',
+            text: '1,468 tokens',
+            detail: 'Without the text; 6,326 with it',
           },
         },
       },
       {
         label: 'Snapshot of Wikipedia "Web browser"',
         cells: {
-          browserControl: { text: '12,563 tokens', detail: 'Cut, searchable' },
-          playwright: { text: '33,506 tokens' },
-          devtools: { text: '27,830 tokens' },
-          selenium: { text: '3,650 tokens', detail: 'Without the text; 14,835 with it' },
+          browserControl: { text: '12,565 tokens', detail: 'Cut, searchable' },
+          playwright: { text: '33,174 tokens' },
+          devtools: { text: '27,580 tokens' },
+          selenium: { text: '3,615 tokens', detail: 'Without the text; 14,672 with it' },
         },
       },
       {
         label: 'Snapshot of MDN `<input>`',
         headline: true,
         cells: {
-          browserControl: { text: '12,560 tokens', detail: 'Cut, searchable' },
-          playwright: { text: '160,298 tokens' },
-          devtools: { text: '76,189 tokens' },
+          browserControl: { text: '12,545 tokens', detail: 'Cut, searchable' },
+          playwright: { text: '160,296 tokens' },
+          devtools: { text: '76,122 tokens' },
           selenium: {
             text: '18,995 tokens',
             detail:
-              'Without the text; 73,436 with it. Its navigation there fails ("Cannot find context"), though the page loads',
+              'Without the text; 73,437 with it. Its navigation there fails ("Cannot find context"), though the page loads',
           },
         },
       },
@@ -472,8 +489,8 @@ export const measurements: readonly ComparisonGroup[] = [
         label: 'Log in step by step',
         detail: '8 calls',
         cells: {
-          browserControl: { text: '305 tokens, 0.6 s' },
-          playwright: { text: '937 tokens, 1.2 s' },
+          browserControl: { text: '305 tokens, 0.7 s' },
+          playwright: { text: '937 tokens, 1.1 s' },
           devtools: { text: '411 tokens, 1.4 s' },
           selenium: { text: '686 tokens, 0.7 s' },
         },
@@ -512,7 +529,7 @@ export const measurements: readonly ComparisonGroup[] = [
             text: '193 tokens',
             detail: 'Also lists the documents of the 2 pages before',
           },
-          playwright: { text: '115 tokens' },
+          playwright: { text: '116 tokens' },
           devtools: { text: '116 tokens' },
           selenium: {
             text: '81 tokens',
@@ -529,10 +546,10 @@ export const measurements: readonly ComparisonGroup[] = [
       {
         label: 'Click, median',
         cells: {
-          browserControl: { text: '63 ms' },
+          browserControl: { text: '66 ms' },
           playwright: { text: '516 ms' },
           devtools: { text: '233 ms' },
-          selenium: { text: '34 ms', detail: 'It does not wait for the page to react' },
+          selenium: { text: '25 ms', detail: 'It does not wait for the page to react' },
         },
       },
       {
@@ -540,7 +557,7 @@ export const measurements: readonly ComparisonGroup[] = [
         cells: {
           browserControl: { text: '0 ms' },
           playwright: { text: '501 ms' },
-          devtools: { text: '203 ms' },
+          devtools: { text: '202 ms' },
           selenium: { text: '1 ms' },
         },
       },
@@ -548,10 +565,10 @@ export const measurements: readonly ComparisonGroup[] = [
         label: 'Navigate, median',
         detail: 'Local page',
         cells: {
-          browserControl: { text: '45 ms' },
-          playwright: { text: '57 ms' },
-          devtools: { text: '111 ms' },
-          selenium: { text: '65 ms' },
+          browserControl: { text: '46 ms' },
+          playwright: { text: '56 ms' },
+          devtools: { text: '110 ms' },
+          selenium: { text: '59 ms' },
         },
       },
       {
@@ -597,8 +614,8 @@ export const footprint: readonly ComparisonGroup[] = [
         label: 'Installed',
         cells: {
           browserControl: {
-            text: 'One 32 MB file',
-            detail: 'A 7.3 MB download on Linux x64',
+            text: 'One 37 MB file',
+            detail: 'An 8.3 MB download on Linux x64',
           },
           playwright: { text: '20 MB of npm packages, plus Node.js' },
           devtools: { text: '11 MB of npm packages, plus Node.js' },
@@ -612,9 +629,9 @@ export const footprint: readonly ComparisonGroup[] = [
         headline: true,
         cells: {
           browserControl: { text: '4 ms' },
-          playwright: { text: '204 ms', detail: '480 ms with `npx`' },
-          devtools: { text: '133 ms', detail: '406 ms with `npx`' },
-          selenium: { text: '134 ms' },
+          playwright: { text: '180 ms', detail: '423 ms with `npx`' },
+          devtools: { text: '127 ms', detail: '362 ms with `npx`' },
+          selenium: { text: '126 ms' },
         },
       },
       {
@@ -623,27 +640,27 @@ export const footprint: readonly ComparisonGroup[] = [
         headline: true,
         cells: {
           browserControl: { text: '15 MB' },
-          playwright: { text: '117 MB' },
+          playwright: { text: '118 MB' },
           devtools: { text: '86 MB' },
-          selenium: { text: '86 MB' },
+          selenium: { text: '87 MB' },
         },
       },
       {
         label: 'Memory of the server after 4 navigations',
         cells: {
-          browserControl: { text: '24 MB' },
-          playwright: { text: '124 MB' },
+          browserControl: { text: '26 MB' },
+          playwright: { text: '125 MB' },
           devtools: { text: '156 MB' },
-          selenium: { text: '93 MB' },
+          selenium: { text: '94 MB' },
         },
       },
       {
         label: 'Extra process',
         cells: {
           browserControl: { text: 'None' },
-          playwright: { text: 'npm under `npx`, 108 MB' },
-          devtools: { text: 'npm under `npx`, 107 MB' },
-          selenium: { text: '`chromedriver`, 23 MB' },
+          playwright: { text: 'npm under `npx`, 105 MB' },
+          devtools: { text: 'npm under `npx`, 104 MB' },
+          selenium: { text: '`chromedriver`, 20 MB' },
         },
       },
     ],
@@ -656,18 +673,21 @@ export const comparisonTables = [
     label: 'Features',
     covers: 'debugging, pages, network, privacy and audits',
     groups: capabilities,
+    dated: checked,
   },
   {
     id: 'measurements',
     label: 'Performance',
     covers: 'tokens, speed and outcomes',
     groups: measurements,
+    dated: measured,
   },
   {
     id: 'footprint',
     label: 'Footprint',
     covers: 'size, start and memory',
     groups: footprint,
+    dated: measured,
   },
 ] as const
 

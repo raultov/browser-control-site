@@ -1,4 +1,4 @@
-import { charts, comparisonTables, figure, measured, servers } from '@/data/comparison'
+import { charts, comparisonTables, figure, measured, servers, serversAt } from '@/data/comparison'
 import type { ComparisonCell, ComparisonGroup } from '@/data/types'
 import { CodeText } from './ui/CodeText'
 import { Disclosure } from './ui/Disclosure'
@@ -75,17 +75,19 @@ function Cell({ mark, text, detail }: ComparisonCell) {
 interface ComparisonTableProps {
   label: string
   groups: readonly ComparisonGroup[]
+  /** The version of browser-control-mcp the cells are about. */
+  ownVersion: string
   /** The cells are figures, set in the monospaced font. */
   data: boolean
 }
 
-function ComparisonTable({ label, groups, data }: ComparisonTableProps) {
+function ComparisonTable({ label, groups, ownVersion, data }: ComparisonTableProps) {
   return (
     <table className={data ? 'table table--data' : 'table'} role="table" aria-label={label}>
       <thead role="rowgroup" className="table__head">
         <tr role="row">
           <td role="cell" className="table__corner" />
-          {servers.map(({ id, name, version }) => (
+          {serversAt(ownVersion).map(({ id, name, version }) => (
             <th key={id} role="columnheader" scope="col" className={`table__server table__${id}`}>
               {name} <span className="table__version">{version}</span>
             </th>
@@ -149,13 +151,23 @@ export function Comparison() {
             <Chart key={chart.title} {...chart} />
           ))}
         </div>
-        {comparisonTables.map(({ id, label, covers, groups }) => (
+        {comparisonTables.map(({ id, label, covers, groups, dated }) => (
           <Disclosure
             key={id}
             label={`${label} compared`}
             hint={`${groups.reduce((sum, { rows }) => sum + rows.length, 0)} rows: ${covers}`}
           >
-            <ComparisonTable label={label} groups={groups} data={id !== 'capabilities'} />
+            {dated !== measured && (
+              <p className="measured">
+                <CodeText>{dated.note}</CodeText>
+              </p>
+            )}
+            <ComparisonTable
+              label={label}
+              groups={groups}
+              ownVersion={dated.version}
+              data={id !== 'capabilities'}
+            />
           </Disclosure>
         ))}
         <Disclosure label="How it was measured" hint="The setup, and how tokens are counted">

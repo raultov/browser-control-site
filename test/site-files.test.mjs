@@ -48,6 +48,7 @@ describe('files for crawlers and agents', () => {
     const llms = read('public/llms.txt')
     assert.match(llms, /^# Browser Control\n\n> /)
     assert.ok(llms.includes(`version ${releaseFeed.entries[0].version} `))
-    assert.ok(llms.includes('Measured on 2026-12-20 with browser-control-mcp 1.13.0'))
+    assert.ok(llms.includes('Measured on 2027-01-02 with browser-control-mcp 1.22.0'))
+    assert.ok(llms.includes('Features checked on 2026-12-20 with browser-control-mcp 1.13.0'))
   })
 })

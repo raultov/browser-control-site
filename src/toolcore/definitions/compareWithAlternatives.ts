@@ -1,10 +1,12 @@
 import {
   allRows,
   capabilities,
+  checked,
   footprint,
   measured,
   measurements,
   servers,
+  serversAt,
 } from '../../data/comparison'
 import type { ComparisonCell, ComparisonRow } from '../../data/types'
 import { site } from '../../data/site'
@@ -25,14 +27,20 @@ const FINE_PRINT =
   "Long snapshots are cut by browser-control-mcp; Selenium MCP's have no text. More at source."
 
 function table(topic: string, rows: readonly ComparisonRow[], withDetail: boolean): ToolResult {
+  const { date, version } = capabilities.some(({ id }) => id === topic) ? checked : measured
+  const notes = [
+    // The overview has rows of both dates.
+    ...(topic === 'overview' ? [`${checked.note}.`] : []),
+    ...(withDetail ? [] : [FINE_PRINT]),
+  ]
   return json({
     topic,
-    measured: measured.date,
-    columns: servers.map(({ name, version }) => `${name} ${version}`),
+    measured: date,
+    columns: serversAt(version).map((server) => `${server.name} ${server.version}`),
     rows: Object.fromEntries(
       rows.map((row) => [row.label, servers.map(({ id }) => describe(row.cells[id], withDetail))]),
     ),
-    ...(withDetail ? {} : { note: FINE_PRINT }),
+    ...(notes.length > 0 ? { note: notes.join(' ') } : {}),
     source: `${site.url}/#comparison`,
   })
 }

@@ -181,19 +181,19 @@ Add to the MCP settings of your client:
 
 ## Comparison
 
-Measured on 2026-12-20 with browser-control-mcp 1.13.0. The same client ran the same tasks on Chrome 158, headless, on Linux. Every outcome was checked in the page, not taken from the reply. Tokens are estimated as characters divided by 4. [All the rows](https://browsercontrol.dev/#comparison), [method](https://github.com/raultov/browser-control-mcp#comparison-with-playwright-mcp-chrome-devtools-mcp-and-selenium-mcp).
+Measured on 2027-01-02 with browser-control-mcp 1.22.0. The same client ran the same tasks on Chrome 158, headless, on Linux. Every outcome was checked in the page, not taken from the reply. Tokens are estimated as characters divided by 4. Features checked on 2026-12-20 with browser-control-mcp 1.13.0. [All the rows](https://browsercontrol.dev/#comparison), [method](https://github.com/raultov/browser-control-mcp#comparison-with-playwright-mcp-chrome-devtools-mcp-and-selenium-mcp).
 
-|  | browser-control-mcp 1.13.0 | Playwright MCP 0.0.88 | chrome-devtools-mcp 1.17.0 | Selenium MCP 0.1.0 |
+|  | browser-control-mcp 1.22.0 | Playwright MCP 0.0.88 | chrome-devtools-mcp 1.17.0 | Selenium MCP 0.1.0 |
 | --- | --- | --- | --- | --- |
 | JavaScript debugger | yes: Chrome and Firefox (Pause on load: Chrome. `--tool-groups debug`) | no | no (Logpoints, which log and never pause) | no |
 | Firefox | yes: Next to Chrome, same tools | yes: One browser per server | no | yes: One browser per server (`--browser firefox`, or `edge`) |
 | Several browsers and instances at once | yes | no | no | no |
 | Telemetry | None | None found | Usage statistics on by default (Traced URLs sent to CrUX; an npm update check) | Selenium Manager's usage statistics, daily, on by default (`SE_AVOID_STATS`) |
 | Single native binary | yes | no | no | no: Node.js, plus the WebDriver driver Selenium Manager downloads (`chromedriver`, `geckodriver` or `msedgedriver`) |
-| Tool list, default tools | 5,130 tokens (6,757 with the debugger) | 5,733 tokens | 9,997 tokens | 2,082 tokens |
-| Snapshot of MDN `<input>` | 12,560 tokens (Cut, searchable) | 160,298 tokens | 76,189 tokens | 18,995 tokens (Without the text; 73,436 with it. Its navigation there fails ("Cannot find context"), though the page loads) |
-| Start, until it answers MCP `initialize` | 4 ms | 204 ms (480 ms with `npx`) | 133 ms (406 ms with `npx`) | 134 ms |
-| Memory of the server, idle | 15 MB | 117 MB | 86 MB | 86 MB |
+| Tool list, default tools | 5,124 tokens (6,752 with the debugger) | 5,733 tokens | 9,997 tokens | 2,082 tokens |
+| Snapshot of MDN `<input>` | 12,545 tokens (Cut, searchable) | 160,296 tokens | 76,122 tokens | 18,995 tokens (Without the text; 73,437 with it. Its navigation there fails ("Cannot find context"), though the page loads) |
+| Start, until it answers MCP `initialize` | 4 ms | 180 ms (423 ms with `npx`) | 127 ms (362 ms with `npx`) | 126 ms |
+| Memory of the server, idle | 15 MB | 118 MB | 86 MB | 87 MB |
 
 ## Security
 
@@ -239,7 +239,7 @@ Tools:
 
 - `get-client-config`: Returns what adds an installed browser-control-mcp to an AI client: a command for Claude Code, or the JSON or TOML to merge into the settings of opencode, Codex CLI or another MCP client.
 - `get-latest-releases`: Returns the latest releases of browser-control-mcp, newest first: version, date and what changed.
-- `compare-with-alternatives`: Compares browser-control-mcp with Playwright MCP, chrome-devtools-mcp and Selenium MCP on one topic. Also covers what the others do better. Figures measured on 2026-12-20 with version 1.13.0.
+- `compare-with-alternatives`: Compares browser-control-mcp with Playwright MCP, chrome-devtools-mcp and Selenium MCP on one topic. Also covers what the others do better. Figures measured on 2027-01-02 with version 1.22.0.
 - `get-install-command` (WebMCP only): Returns the commands that install browser-control-mcp on an operating system, and shows them on the page: it opens the tab of that system and scrolls to it.
 
 ## Support

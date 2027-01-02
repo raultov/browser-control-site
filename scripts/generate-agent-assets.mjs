@@ -14,7 +14,7 @@ const [
   { platforms, npmNameWarning, onePromptInstall },
   { clients, clientConfig },
   { defaultTools, defaultToolCount, toolGroups, optInToolCount, browsers },
-  { allRows, measured, servers },
+  { allRows, checked, measured, servers },
   { security },
   { releaseFeed },
   { portableTools },
@@ -113,7 +113,7 @@ ${list(toolGroups.map(({ id, title, tools, why }) => `\`${id}\` (${title}): ${to
 
 ## Comparison
 
-${measured.note}. ${measured.setup} [All the rows](${site.url}/#comparison), [method](${measured.source}).
+${measured.note}. ${measured.setup} ${checked.note}. [All the rows](${site.url}/#comparison), [method](${measured.source}).
 
 ${comparisonTable()}
 
