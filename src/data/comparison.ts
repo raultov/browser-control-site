@@ -357,9 +357,9 @@ export const capabilities: readonly ComparisonGroup[] = [
         label: 'Performance',
         cells: {
           browserControl: {
-            text: 'Vitals and insights; CPU and network throttling on Chrome',
+            text: 'Vitals and insights; network throttling; CPU throttling on Chrome',
             detail:
-              'INP, LCP breakdown and discovery, layout shifts, render-blocking, long scripts, DOM size, images, third parties. On Chrome: forced reflows, unused JS/CSS, trace export `.json`/`.gz`, DOM/listener counters after GC',
+              'INP, LCP breakdown and discovery, layout shifts, render-blocking, long scripts, DOM size, images, third parties. On Chrome: forced reflows, unused JS/CSS, trace export `.json`/`.gz`, DOM/listener counters after GC. On Firefox: network throttling since 1.16.0',
           },
           playwright: { text: 'Trace file' },
           devtools: { text: 'Trace and insights; CPU and network throttling' },
