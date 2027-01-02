@@ -1,6 +1,6 @@
 # Browser Control
 
-> browser-control-mcp is an MCP server that lets an AI agent control and debug real Chrome and Firefox: breakpoints, call frames, stepping, navigation, input, screenshots, console and network. One native binary, MIT license, version 1.22.0 (2027-01-02).
+> browser-control-mcp is an MCP server that lets an AI agent control and debug real Chrome and Firefox: breakpoints, call frames, stepping, navigation, input, screenshots, console and network. One native binary, MIT license, version 1.22.1 (2027-01-02).
 
 - [Source and full README](https://github.com/raultov/browser-control-mcp#readme)
 - [npm package](https://www.npmjs.com/package/@raultov/browser-control-mcp), [crate](https://crates.io/crates/browser-control-mcp), [releases](https://github.com/raultov/browser-control-mcp/releases)
@@ -222,12 +222,12 @@ Measured on 2027-01-02 with browser-control-mcp 1.22.0. The same client ran the 
 
 ## Latest releases
 
+- [1.22.1](https://github.com/raultov/browser-control-mcp/releases/tag/v1.22.1) (2027-01-02): A log that is full says what it left out, and keeps what matters most. A page's errors, an open WebSocket, the elements of an issue that are in the page. A call that waits for a page which a breakpoint has stopped says where, and on Chrome `evaluate_js` does at once.
 - [1.22.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.22.0) (2027-01-02): The input tools no longer say that they acted on a page that a breakpoint or a dialog had stopped. They fail, and name what stops it. A click or a key that is cut in its middle ends as the page runs again. With the page, a frame and a worker stopped at once, the debugger keeps each of them, and `resume` says where the tab still is.
 - [1.21.4](https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.4) (2027-01-01): Fixes only. `pause_on_exceptions` pauses the page at its own code and the agent's, and no longer at the server's. `evaluate_js` reads a value whatever names the page's scripts use, and `snapshot` a page with an element whose `onclick` throws.
 - [1.21.3](https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.3) (2026-12-31): Fixes only. The tools work on a page whose scripts use a browser's name for something of their own, as `class Map`. `profile_page_performance` counts only what the page did, and calls sent at once each get their answer.
 - [1.21.2](https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.2) (2026-12-30): Fixes only. On Chrome, a tool called while its tab waits for a slow server waits for that page once and acts on it, or fails naming it, and leaves nothing to run later. A launched Chrome loads its pages while the desktop's keyring is locked.
 - [1.21.1](https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.1) (2026-12-30): Fixes, and one change for servers that run with `--local`. When a script takes a page to an address that is not local after the call that loaded it has answered, the next call on its tab leaves that page and says so.
-- [1.21.0](https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.0) (2026-12-29): Fixes only, most of them in what `navigate`, `reload` and `history` moves answer. The URL and the HTTP status of one page, the one the tab ends on, also when a script goes on to another page as the first one loads. A page with an element named like a property of `document` is read as any other, and a right-to-left page is captured as any other.
 
 ## This site for agents
 

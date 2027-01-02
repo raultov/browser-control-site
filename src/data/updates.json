@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2027-01-02T03:20:19.832Z",
+  "updatedAt": "2027-01-02T13:34:53.379Z",
   "entries": [
+    {
+      "version": "1.22.1",
+      "date": "2027-01-02",
+      "title": "A log that is full says what it left out, and keeps what matters most",
+      "summary": "A page's errors, an open WebSocket, the elements of an issue that are in the page. A call that waits for a page which a breakpoint has stopped says where, and on Chrome `evaluate_js` does at once.",
+      "changes": {
+        "Changed": 1,
+        "Fixed": 12
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.22.1"
+    },
     {
       "version": "1.22.0",
       "date": "2027-01-02",
@@ -53,16 +64,6 @@
         "Fixed": 18
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.1"
-    },
-    {
-      "version": "1.21.0",
-      "date": "2026-12-29",
-      "title": "Fixes only, most of them in what `navigate`, `reload` and `history` moves answer",
-      "summary": "The URL and the HTTP status of one page, the one the tab ends on, also when a script goes on to another page as the first one loads. A page with an element named like a property of `document` is read as any other, and a right-to-left page is captured as any other.",
-      "changes": {
-        "Fixed": 15
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.0"
     }
   ]
 }
