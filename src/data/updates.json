@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2027-01-01T14:33:45.596Z",
+  "updatedAt": "2027-01-02T03:20:19.832Z",
   "entries": [
+    {
+      "version": "1.22.0",
+      "date": "2027-01-02",
+      "title": "The input tools no longer say that they acted on a page that a breakpoint or a dialog had stopped",
+      "summary": "They fail, and name what stops it. A click or a key that is cut in its middle ends as the page runs again. With the page, a frame and a worker stopped at once, the debugger keeps each of them, and `resume` says where the tab still is.",
+      "changes": {
+        "Changed": 1,
+        "Fixed": 9
+      },
+      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.22.0"
+    },
     {
       "version": "1.21.4",
       "date": "2027-01-01",
@@ -52,16 +63,6 @@
         "Fixed": 15
       },
       "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.21.0"
-    },
-    {
-      "version": "1.20.3",
-      "date": "2026-12-28",
-      "title": "Fixes only",
-      "summary": "Input on pages whose scripts are off, the active tab staying in front, dialogs that a call waited 10 s for or did not name, closed shadow roots in frames, and a crashed page that pauses again. `search_scripts` gives the URL that `set_breakpoint` takes.",
-      "changes": {
-        "Fixed": 14
-      },
-      "url": "https://github.com/raultov/browser-control-mcp/releases/tag/v1.20.3"
     }
   ]
 }
